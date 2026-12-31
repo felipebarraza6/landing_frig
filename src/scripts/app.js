@@ -1212,7 +1212,8 @@ function pk3dInit(cv,o={}){const T=window.THREE;if(!T)throw new Error('no three'
 /* v4.89 Indicadores en 3D: una cocina trabajando. Las cifras cuelgan como comandas en el pase, bajo lámparas de calor; atrás la línea con sartenes al fuego, vapor y la pantalla de cocina */
 function k3Three(){return loadThree()}
 function kitchenStart(o){const sec=document.getElementById(o.sec),cv=document.getElementById('k3d');if(!sec||!cv)return;
- const go=()=>k3Three().then(()=>{try{kitchenInit(cv,sec,o);sec.classList.add('k3on')}catch(e){console.warn('k3',e)}},()=>0);
+ const dbg=m=>{if(!/k3dbg/.test(location.search))return;let d=document.getElementById('k3dbg');if(!d){d=document.createElement('p');d.id='k3dbg';d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99;background:#fff;color:#000;font:12px monospace;padding:6px;max-width:90vw';document.body.appendChild(d)}d.textContent+=' | '+m};dbg('start');
+ const go=()=>{dbg('go');k3Three().then(()=>{dbg('three '+(window.THREE&&THREE.REVISION));try{kitchenInit(cv,sec,o);sec.classList.add('k3on');dbg('ok')}catch(e){console.warn('k3',e);dbg('ERR '+e.message+' @ '+String(e.stack).split('\n').slice(0,3).join(' / '))}},e=>dbg('load fail '+e))};
  if(sec.classList.contains('live'))go();else{const mo=new MutationObserver(()=>{if(sec.classList.contains('live')){mo.disconnect();go()}});mo.observe(sec,{attributes:true,attributeFilter:['class']})}}
 function kitchenInit(cv,sec,o){const T=THREE;
  const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
