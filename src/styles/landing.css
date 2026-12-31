@@ -2737,6 +2737,15 @@ svg.fsv.off{opacity:1;transform:none}
 @media(max-width:900px){.ixtick{font-size:11.5px;gap:10px}.ixtick em{display:none}}
 @media (prefers-reduced-motion:reduce){.ixtrk>div{animation:none}#s-stats .ixtick{opacity:1!important}}
 
+/* v4.89 Indicadores 3D: la cocina trabajando detrás del contenido */
+#s-stats .k3bg{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease}
+#s-stats .k3bg canvas{width:100%;height:100%;display:block}
+#s-stats.k3on .k3bg{opacity:1}
+#s-stats .ixb>*:not(.k3bg){position:relative;z-index:1}
+#s-stats.k3on .ixb::before{content:'';position:absolute;left:0;right:0;top:0;height:42%;z-index:1;pointer-events:none;background:linear-gradient(rgba(12,10,9,.78),rgba(12,10,9,.35) 70%,transparent)}
+#s-stats.k3on .ixpass .ixtk,#s-stats.k3on .ixlamps,#s-stats.k3on .ixrail,#s-stats.k3on .ixtick{visibility:hidden}
+#s-stats.k3on .ixst{background:rgba(16,13,11,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
 /* Astro: respaldo de cifras si el 3D no carga */
 #s-stats .ixfall{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 #s-stats .ixfall>div{display:grid;padding:12px 16px;border-radius:12px;background:rgba(250,247,241,.9);border:1.5px solid #24180f;box-shadow:4px 4px 0 #24180f}
