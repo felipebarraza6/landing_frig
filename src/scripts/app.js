@@ -876,6 +876,9 @@ function card(now){
  if(now)go();else ct=setTimeout(go,140);
 }
 const fmt=n=>Math.round(n).toLocaleString('es-CL');
+function ixTicker(){const E=[['Mesa 6','2 completos italianos','cocina'],['Barra','3 schops y 1 tabla','barra'],['Delivery','1 pizza napolitana','despacho'],['Mesa 2','lomo a lo pobre','cocina'],['Mostrador','2 cortados y 1 kuchen','caja'],['Mesa 11','paila marina','cocina'],['Retiro','4 empanadas de pino','caja'],['Terraza','2 pisco sour','barra'],['Mesa 9','cuenta pedida','boleta']];
+ const row=E.map(([w,q,to])=>`<span><b>${esc(w)}</b>${esc(q)}<i>→ ${esc(to)}</i></span>`).join('');
+ return `<div class="ixtick" aria-hidden="true"><em>Así corre un turno</em><div class="ixtrk"><div>${row}${row}</div></div></div>`}
 function stats(){
  const s=STATS,L=$('#ixl');if(!L||!RNX)return;
  const since=s.since?new Date(s.since+'T12:00:00').toLocaleDateString('es-CL',{month:'long',year:'numeric'}):'';
@@ -892,7 +895,7 @@ function stats(){
  const st=s.modules.map((m,k)=>{const on=m.branches,dots=Array.from({length:s.branches},(_,i)=>`<i${i<on?' class="on"':''} style="--d:${i}"></i>`).join('');return `<li style="--k:${k}"><span class="ixml">${esc(m.label)}</span><span class="ixdots" aria-hidden="true">${dots}</span><b>${on}<small>/${s.branches}</small></b></li>`}).join('');
  L.innerHTML=`<div class="ixhd"><p class="ixey">${RNX.rsv(7,1.7)}<span>${RNX.RUNE[7].n} · ${RNX.RUNE[7].m}</span><i></i><span class="live-dot"></span><span>En vivo</span></p><h2 class="ixh">Lo que pasa en el pase</h2><p class="ixsub">Cifras reales y anónimas de las cocinas que ya trabajan con Frig${since?', desde '+since:''}.</p></div>
 <div class="ixpass"><div class="ixlamps" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="ixrail" aria-hidden="true"></div><div class="ixtks">${tk}</div></div>
-<div class="ixst"><p class="ixsth"><span>Cada punto es un local</span><span>${fmt(s.branches)} locales</span></p><ul>${st}</ul></div>`;
+${ixTicker()}<div class="ixst"><p class="ixsth"><span>Cada punto es un local</span><span>${fmt(s.branches)} locales</span></p><ul>${st}</ul></div>`;
  const old=document.getElementById('st-grid');if(old)old.remove();
 }
 let counted=false;
