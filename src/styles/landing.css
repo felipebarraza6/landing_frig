@@ -2746,6 +2746,14 @@ svg.fsv.off{opacity:1;transform:none}
 #s-stats.k3on .ixpass .ixtk,#s-stats.k3on .ixlamps,#s-stats.k3on .ixrail,#s-stats.k3on .ixtick{visibility:hidden}
 #s-stats.k3on .ixst{background:rgba(16,13,11,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
+/* v4.90 seis comandas, más chicas; los módulos pasan a la pantalla de la pared */
+.ixtks{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);width:min(1040px,100%);margin:0 auto}
+.ixtk:nth-child(5){margin-top:10px}.ixtk:nth-child(6){margin-top:2px}
+.ixpaper{padding:14px 12px 16px}.ixnum{font-size:clamp(26px,2.4vw,40px)}.ixtk h3{font-size:11.5px}.ixmean{font-size:11px;min-height:4.6em}.ixtag{font-size:10px}
+#s-stats.k3on .ixst{visibility:hidden}
+#s-stats.k3on .ixb{justify-content:flex-start;padding-top:110px}
+@media(max-width:900px){.ixtks{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}.ixmean{display:none}.ixtk h3{font-size:10.5px}}
+
 /* Astro: respaldo de cifras si el 3D no carga */
 #s-stats .ixfall{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 #s-stats .ixfall>div{display:grid;padding:12px 16px;border-radius:12px;background:rgba(250,247,241,.9);border:1.5px solid #24180f;box-shadow:4px 4px 0 #24180f}
