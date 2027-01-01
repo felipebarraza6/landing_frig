@@ -899,7 +899,7 @@ function stats(){
 <div class="ixpass"><div class="ixlamps" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="ixrail" aria-hidden="true"></div><div class="ixtks">${tk}</div></div>
 ${ixTicker()}<div class="ixst"><p class="ixsth"><span>Cada punto es un local</span><span>${fmt(s.branches)} locales</span></p><ul>${st}</ul></div>`;
  const old=document.getElementById('st-grid');if(old)old.remove();
- kitchenStart({sec:'s-stats',mods:s.modules,branches:s.branches,cards:T.map((t,k)=>({n:+t.n,d:t.d||0,tag:t.tag,l:t.l,m:t.m,g:t.g,no:String(k+1).padStart(3,'0'),tm:tm(k)})),orders:[['Mesa 6','2 completos italianos'],['Barra','3 schops y 1 tabla'],['Delivery','1 pizza napolitana'],['Mesa 2','lomo a lo pobre'],['Mostrador','2 cortados y 1 kuchen'],['Mesa 11','paila marina'],['Retiro','4 empanadas de pino'],['Terraza','2 pisco sour']]});
+ kitchenStart({sec:'s-stats',stats:s,mods:s.modules,branches:s.branches,cards:T.map((t,k)=>({n:+t.n,d:t.d||0,tag:t.tag,l:t.l,m:t.m,g:t.g,no:String(k+1).padStart(3,'0'),tm:tm(k)})),orders:[['Mesa 6','2 completos italianos'],['Barra','3 schops y 1 tabla'],['Delivery','1 pizza napolitana'],['Mesa 2','lomo a lo pobre'],['Mostrador','2 cortados y 1 kuchen'],['Mesa 11','paila marina'],['Retiro','4 empanadas de pino'],['Terraza','2 pisco sour']]});
 }
 let counted=false;
 function countUp(){
@@ -1282,7 +1282,7 @@ function kitchenInit(cv,sec,o){const T=THREE;
   const olM=kitchenInit.olM||(kitchenInit.olM=new T.MeshBasicMaterial({color:'#2a1c12',side:T.BackSide}));const ol=m=>{const c=new T.Mesh(m.geometry,olM);c.position.copy(m.position);c.rotation.copy(m.rotation);c.scale.copy(m.scale).multiplyScalar(1.14);m.parent.add(c)};
   [body,hm,skirt].forEach(ol);arms.forEach(a=>ol(a.children[0]));legs.forEach(ol);
   const blob=new T.Mesh(kitchenInit.blobG||(kitchenInit.blobG=new T.CircleGeometry(.3,18)),kitchenInit.blobM||(kitchenInit.blobM=new T.MeshBasicMaterial({color:'#000',transparent:true,opacity:.22,depthWrite:false})));blob.rotation.x=-Math.PI/2;blob.position.y=.012;g.add(blob);
-  g.traverse(m=>{if(m.isMesh&&m.material!==olM&&m!==blob&&m.material!==blush)m.castShadow=true});g.scale.setScalar(1.35);P.add(g);g.userData={arms,head,role:op.role||'',ph:k*1.37,tk,legs,eyes,ey:eyes.map(e=>e.scale.y)};people.push(g);return g};
+  g.traverse(m=>{if(m.isMesh&&m.material!==olM&&m!==blob&&m.material!==blush)m.castShadow=true});g.scale.setScalar(1.55);P.add(g);g.userData={arms,head,role:op.role||'',ph:k*1.37,tk,legs,eyes,ey:eyes.map(e=>e.scale.y)};people.push(g);return g};
  const lantern=(x,y,z,arr)=>{box(.2,.28,.2,M('#2a2420',{metalness:.4,roughness:.5}),x,y,z);const gl=new T.Mesh(new T.BoxGeometry(.15,.2,.15),new T.MeshBasicMaterial({color:'#ffc06a',toneMapped:false}));gl.position.set(x,y,z);P.add(gl);const l=new T.PointLight('#ffb35c',1.1,4,2);l.position.set(x,y-.2,z);P.add(l);arr.push([l,Math.random()*9])};
  const lanterns=[],jc=['#c9462c','#e6b23a','#6e8f3a','#8a2f1f','#d98b3a','#2f5a2e'];
  /* ===== COCINA (atrás, elevada) ===== */
@@ -1425,7 +1425,7 @@ function kitchenInit(cv,sec,o){const T=THREE;
  lantern(-.2,2.2,-.8,lanterns);
  S.add(P=new T.Group());for(let i=0;i<2;i++)box(.3,.2,1.6,M('#6b6158',{roughness:.9}),7.95+i*.3,.1+i*.2-.2,-.4);
  /* bosque de pinos y rocas alrededor */
- const free=(x,z)=>{if(z>5.6)return false;if(x>-16.5&&x<14&&z>-7.6&&z<7.4)return false;if(Math.hypot(x-PX,z-PZ0)<3.4)return false;return true};
+ const free=(x,z)=>{if(z>5.6)return false;if(z>-11.5)return false;if(Math.hypot(x-PX,z-PZ0)<3.4)return false;return true};
  const tp=[];for(let i=0;i<900&&tp.length<150;i++){const x=-40+hs(i,11)*80,z=-30+hs(i,12)*37.5;if(free(x,z))tp.push([x,z,.8+hs(i,13)*.9])}
  const trunkG=new T.CylinderGeometry(.09,.13,.8,7),leafG=new T.ConeGeometry(.78,1.5,9),leafG2=new T.ConeGeometry(.58,1.2,9),leafG3=new T.ConeGeometry(.38,.9,9);
  const trI=new T.InstancedMesh(trunkG,M('#4a2f1c',{roughness:.9}),tp.length),lfI=new T.InstancedMesh(leafG,M('#ffffff',{roughness:.85}),tp.length),lf2=new T.InstancedMesh(leafG2,M('#ffffff',{roughness:.85}),tp.length),lf3=new T.InstancedMesh(leafG3,M('#ffffff',{roughness:.85}),tp.length);const tcol=new T.Color(),TC=[['#24492a','#2f5a31','#3c6b38'],['#2b5530','#386a36','#4a7c3f'],['#1f3f27','#2a5230','#386637'],['#33602f','#437238','#578743']];
@@ -1478,15 +1478,47 @@ function kitchenInit(cv,sec,o){const T=THREE;
    dg.traverse(m=>{if(m.isMesh)m.castShadow=true});S.add(dg);
    const keepP=P;P=S;const cr=person('#c9462c',null,0,{role:'courier'});P=keepP;cr.userData.arms[1].rotation.x=-1.2;const bag=new T.Mesh(new T.BoxGeometry(.34,.3,.3),M('#d9b45a',{roughness:.7}));bag.position.set(0,-.48,.08);cr.userData.arms[1].add(bag);cr.position.set(-9.2,-.5,5.2);kitchenInit.courier=cr}
   Z.frio=new T.Vector3(-9.4,1.9,-2.6);Z.iot=new T.Vector3(-8.7,2.4,-2.3);Z.retiro=new T.Vector3(-10.6,1.2,5.9);
-  const FL=[['caja','in','Terminal POS','toma el pedido'],['caja','out','Caja y arqueo','cierre de turno'],['caja','out','SII','boleta y factura'],['salon','out','Mesas y garzones','cuenta por mesa'],['cocina','out','Cocina / KDS','llega la comanda'],['retiro','out','Retiro / Delivery','despacho en curso'],['bodega','out','Inventario y bodegas','descuenta insumos'],['muelle','in','Compras','orden a proveedores'],['frio','out','Equipos','bitácora de temperatura'],['iot','in','Telemetría IoT','lecturas de sensores'],['terraza','out','Menús y vitrinas','carta por QR'],['catalogo','out','Etiquetado nutricional','tabla por porción'],['barra','out','Promos y descuentos','happy hour'],['terraza','in','Encuestas','opinión del cliente'],['informes','out','Informes','cierre del día']];
+  /* dinero: cofre con monedas (finanzas, pagos, bancos); ajustes: mástil con banderas de sucursales; API: arco rúnico */
+  {const mg=new T.Group();mg.position.set(-1.4,-.5,6.9);mg.rotation.y=-.3;const chest=new T.Mesh(new T.BoxGeometry(1.1,.6,.7),woodD);chest.position.y=.3;mg.add(chest);const lid=new T.Mesh(new T.CylinderGeometry(.35,.35,1.1,14,1,false,0,Math.PI),woodD);lid.rotation.z=Math.PI/2;lid.rotation.y=Math.PI/2;lid.position.set(0,.6,-.08);lid.rotation.x=-.9;mg.add(lid);
+   const gold=M('#e2b648',{metalness:.85,roughness:.25,envMap:ENV,envMapIntensity:1});const coinG=new T.CylinderGeometry(.09,.09,.025,14);for(let k=0;k<34;k++){const c=new T.Mesh(coinG,gold);c.position.set(-.42+hs(k,1)*.84,.62+hs(k,2)*.12,-.25+hs(k,3)*.5);c.rotation.set(hs(k,4)*.8,0,hs(k,5)*.8);mg.add(c)}
+   for(let k=0;k<3;k++){const st=new T.Group();for(let h_=0;h_<5+k*2;h_++){const c=new T.Mesh(coinG,gold);c.position.y=h_*.03;st.add(c)}st.position.set(.75+k*.25,.02,.15-k*.1);mg.add(st)}
+   for(const sx of[-1,1]){const band=new T.Mesh(new T.BoxGeometry(.06,.62,.72),steelD);band.position.set(sx*.42,.3,0);mg.add(band)}
+   mg.traverse(m=>{if(m.isMesh)m.castShadow=true});S.add(mg)}
+  {const ag=new T.Group();ag.position.set(12.2,-.5,6.4);const pole=new T.Mesh(new T.CylinderGeometry(.06,.08,4.2,8),woodD);pole.position.y=2.1;ag.add(pole);kitchenInit.flags=[];
+   ['#a8301f','#1f4d6b','#d9b45a'].forEach((c,k)=>{const fl=new T.Mesh(new T.PlaneGeometry(1.0,.5,10,2),M(c,{side:T.DoubleSide,roughness:.9,map:fabT}));fl.position.set(.52,3.9-k*.62,0);ag.add(fl);kitchenInit.flags.push(fl)});
+   const gear=new T.Mesh(new T.TorusGeometry(.32,.09,6,10),steel);gear.position.set(0,.45,0);gear.rotation.x=Math.PI/2;ag.add(gear);ag.traverse(m=>{if(m.isMesh)m.castShadow=true});S.add(ag)}
+  {const pg_=new T.Group();pg_.position.set(12.4,-.5,-3.4);pg_.rotation.y=-.9;const stM=M('#6a635a',{roughness:.9});for(const sx of[-1,1]){const c=new T.Mesh(new T.BoxGeometry(.4,2.4,.4),stM);c.position.set(sx*.85,1.2,0);pg_.add(c)}const lin=new T.Mesh(new T.BoxGeometry(2.3,.4,.5),stM);lin.position.y=2.55;pg_.add(lin);
+   const vt=new T.Mesh(new T.PlaneGeometry(1.3,2.1),new T.MeshBasicMaterial({color:'#7fd0ff',transparent:true,opacity:.35,toneMapped:false,side:T.DoubleSide,depthWrite:false}));vt.position.y=1.15;pg_.add(vt);kitchenInit.portal=vt;
+   const apiT=cvt(256,80,(x,w,h)=>{x.fillStyle='#2a2520';x.fillRect(0,0,w,h);x.fillStyle='#ffcf9a';x.font='700 44px IBM Plex Mono, monospace';x.textAlign='center';x.fillText('API',w/2,58)}).t;const lb=new T.Mesh(new T.PlaneGeometry(.9,.28),new T.MeshBasicMaterial({map:apiT,toneMapped:false}));lb.position.set(0,2.55,.26);pg_.add(lb);
+   pg_.traverse(m=>{if(m.isMesh&&m!==vt)m.castShadow=true});S.add(pg_)}
+  Z.dinero=new T.Vector3(-1.4,.9,6.9);Z.ajustes=new T.Vector3(12.2,3.6,6.4);Z.api=new T.Vector3(12.4,2.0,-3.4);
+  const MU={};(o.mods||[]).forEach(m=>MU[m.module]=m.branches);const nf=v=>v==null?'':String(v);const sb=(...ks)=>{const k=ks.find(k=>MU[k]!=null);return k?MU[k]+' sucursales':''};
+  const od=o.stats||{};
+  const FL=[['caja','in','Vender',sb('pos'),'POS · Caja y arqueo · Ventas · Cotizaciones · Impresión de tickets'],
+   ['caja','out','SII',sb('invoices','billing'),'Boletas · Facturas · Notas de crédito y débito'],
+   ['salon','out','Mesas y garzones',sb('tables'),'Mapa del salón · Mesa virtual · Cuenta por mesa'],
+   ['cocina','out','Cocina / KDS',sb('production','kds'),'Pantalla por estación · Orden por espera · Ítems listos'],
+   ['retiro','out','Despacho',sb('deliveries'),'Retiro en tienda · Delivery · Estado por pedido'],
+   ['catalogo','out','Catálogo',sb('products','nutrition'),'Productos · Combos · Modificadores · Categorías · Etiquetado nutricional'],
+   ['terraza','out','Menús y vitrinas',sb('public_catalog'),'Carta por QR o link · Tótem de autoatención'],
+   ['terraza','in','CRM',sb('customers'),'Clientes · Prospectos · Pipeline · Seguimientos · Fichas · Encuestas'],
+   ['barra','out','Promociones',sb('promotions'),'Descuentos · Códigos · Vigencias'],
+   ['bodega','out','Bodegas e inventario',sb('inventory','stock'),'Varias bodegas · Stock en tiempo real · Stock mínimo · Transferencias'],
+   ['muelle','in','Compras',sb('suppliers'),'Proveedores · Órdenes de compra'],
+   ['frio','out','Equipos',sb('equipment'),'Cámaras y hornos · Lecturas manuales · Informe de lecturas'],
+   ['iot','in','Telemetría IoT',sb('iot_telemetry'),'Sensores · Variables · Lecturas · Sync con proveedor'],
+   ['dinero','out','Dinero',sb('finance','cash_register','cash'),'Resumen · Pagos · Ingresos · Egresos · Gastos · Billeteras · Bancos · Conciliaciones'],
+   ['informes','out','Informes','','Dashboard · Ventas · Ingresos · Gastos · Dinero · Equipos · CRM · Nutricional'],
+   ['ajustes','out','Ajustes',(o.branches?o.branches+' sucursales':''),'Organización · Usuarios · Sucursales · Módulos'],
+   ['api','out','API y ayuda','','API para integrar · Documentación · Soporte']];
   const pg=new T.SphereGeometry(.15,12,10),pm=new T.MeshBasicMaterial({color:'#ffb066',toneMapped:false});
   const FLB=document.createElement('div');FLB.className='k3flows';sec.querySelector('.ixb').appendChild(FLB);
-  const arcs=FL.map(([z,dir,name,act],i)=>{const a0=dir==='in'?Z[z]:hub,b0=dir==='in'?hub:Z[z],off=FL.slice(0,i).filter(f=>f[0]===z).length*1.3;const m=a0.clone().add(b0).multiplyScalar(.5);m.y+=2.6+off;const cur=new T.QuadraticBezierCurve3(a0,m,b0);
+  const arcs=FL.map(([z,dir,name,stat,act],i)=>{const a0=dir==='in'?Z[z]:hub,b0=dir==='in'?hub:Z[z],off=FL.slice(0,i).filter(f=>f[0]===z).length*1.6;const m=a0.clone().add(b0).multiplyScalar(.5);m.y+=2.6+off;const cur=new T.QuadraticBezierCurve3(a0,m,b0);
    const line=new T.Mesh(new T.TubeGeometry(cur,48,.035,6,false),new T.MeshBasicMaterial({color:dir==='in'?'#ff9a4a':'#ffd08a',transparent:true,opacity:.45,toneMapped:false,depthWrite:false}));S.add(line);
    const dots=[0,1,2].map(()=>{const d=new T.Mesh(pg,pm);S.add(d);return d});const ring=new T.Mesh(new T.RingGeometry(.25,.36,28),new T.MeshBasicMaterial({color:'#ffb066',transparent:true,opacity:0,toneMapped:false,depthWrite:false,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.copy(b0);S.add(ring);
-   const chip=document.createElement('div');chip.className='k3flow';chip.style.setProperty('--k',i);chip.innerHTML='<b>'+name+'</b><i>'+act+'</i>';FLB.appendChild(chip);
+   const chip=document.createElement('div');chip.className='k3flow';chip.style.setProperty('--k',i);chip.innerHTML='<b>'+name+'</b>'+(stat?'<em>'+stat+'</em>':'')+'<i>'+act+'</i>';FLB.appendChild(chip);
    return{cur,dots,ring,ph:i*.43,line,chip,mid:cur.getPoint(.5)}});
-  const coreChip=document.createElement('div');coreChip.className='k3flow k3core';coreChip.innerHTML='<b>Frig core</b><span>todo pasa por aquí</span>';FLB.appendChild(coreChip);
+  const coreChip=document.createElement('div');coreChip.className='k3flow k3core';const st_=o.stats||{},f0=n=>Number(n).toLocaleString('es-CL');coreChip.innerHTML='<b>Frig core</b><span>todo pasa por aquí</span>'+(st_.orders_last_30_days?'<em>'+f0(st_.orders_last_30_days)+' pedidos en 30 días · '+f0(Math.round(st_.orders_last_30_days/30))+' al día</em>':'');FLB.appendChild(coreChip);
   kitchenInit.arcs=arcs;kitchenInit.core={mono,crys,rings,cl,hub,coreChip,FLB}}
  kitchenInit.env={water,wp,w0,ship,sail,porter,porterBox,pitF,pitL,emb,embP,embG,PX,PZ0,banners};
  /* ===== luces ===== */
@@ -1514,11 +1546,11 @@ function kitchenInit(cv,sec,o){const T=THREE;
   const c=kitchenInit.core;if(c){v.copy(c.hub).setY(c.hub.y+1.4).project(C);c.coreChip.style.left=((v.x+1)/2*W+OX).toFixed(1)+'px';c.coreChip.style.top=((1-v.y)/2*H+OY).toFixed(1)+'px'}};
  const layout=()=>{W=Math.max(1,cv.clientWidth||cv.getBoundingClientRect().width);H=Math.max(1,cv.clientHeight||cv.getBoundingClientRect().height);R.setSize(W,H,false);const bg=cv.parentNode||{};OX=bg.offsetLeft||0;OY=bg.offsetTop||0;const ixb=sec.querySelector('.ixb'),VW=(ixb&&ixb.clientWidth)||W,VH=(ixb&&ixb.clientHeight)||H;
   C.position.set(30,26,30);C.up.set(0,1,0);C.lookAt(0,0,0);C.updateMatrixWorld();
-  const inv=C.matrixWorldInverse,pts=[];for(const x of[-9.8,12.6])for(const y of[-.6,3.4])for(const z of[-7,7])pts.push(new T.Vector3(x,y,z).applyMatrix4(inv));
+  const inv=C.matrixWorldInverse,pts=[];for(const x of[-9,12])for(const y of[-.6,3.2])for(const z of[-6.2,6.6])pts.push(new T.Vector3(x,y,z).applyMatrix4(inv));
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(p=>{x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)});
   const hd=sec.querySelector('.ixhd'),hb=hd?(hd.offsetTop+hd.offsetHeight||hd.getBoundingClientRect().bottom):VH*.3,narrow=VW<760;
   const top=Math.min(VH*.5,hb+(narrow?30:16))-OY,bot=VH+(narrow?0:10)-OY,lft=(narrow?-VW*.1:VW*.0)-OX,rgt=(narrow?VW*1.1:VW)-OX;
-  const s=Math.min((rgt-lft)/(x1-x0)*1.04,(bot-top)/(y1-y0)*1.24);const cxv=(x0+x1)/2,cyv=(y0+y1)/2,ccx=(lft+rgt)/2,ccy=(top+bot)/2;
+  const s=Math.min((rgt-lft)/(x1-x0)*1.16,(bot-top)/(y1-y0)*1.36);const cxv=(x0+x1)/2,cyv=(y0+y1)/2,ccx=(lft+rgt)/2,ccy=(top+bot)/2;
   C.left=cxv-ccx/s;C.right=C.left+W/s;C.top=cyv+ccy/s;C.bottom=C.top-H/s;C.updateProjectionMatrix();C.updateMatrixWorld();place();sec.classList.toggle('k3nar',narrow)};
  const along=(pts,u)=>{const n=pts.length-1,sg_=Math.min(n-1,Math.floor(u*n)),f=u*n-sg_,a=pts[sg_],b=pts[sg_+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,Math.atan2(b[0]-a[0],b[2]-a[2])]};
  const t0=performance.now();let last=0,kdT=0;const reduce_=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1546,6 +1578,7 @@ function kitchenInit(cv,sec,o){const T=THREE;
    passD.forEach((d,i)=>{const q=((s/6+i/3)%1);d.visible=q<.85});
    (kitchenInit.arcs||[]).forEach(a=>{const per=3.2;a.dots.forEach((d,j)=>{const u=((S0+a.ph)/per+j*.1)%1;d.position.copy(a.cur.getPoint(u));d.scale.setScalar(j?.62-j*.16:1)});const q=((S0+a.ph)/per)%1,k=q>.9?(q-.9)*10:0;a.ring.scale.setScalar(.6+k*2.4);a.ring.material.opacity=k?(1-k)*.9:0;a.line.material.opacity=.32+Math.sin(S0*3+a.ph)*.12;a.chip.classList&&a.chip.classList.toggle('on',q>.35&&q<.75)});
    {const cr=kitchenInit.courier;if(cr){const q=(S0*.08)%1,uu=q<.5?q*2:2-q*2;cr.position.set(-9.2+uu*5,-.5,5.2-uu*.6);cr.rotation.y=q<.5?1.69:-1.45}
+    (kitchenInit.flags||[]).forEach((f,k)=>{const fp=f.geometry.attributes.position;for(let q=0;q<fp.count;q++){const x0=fp.getX(q);fp.setZ(q,Math.sin(x0*5-S0*5+k)*.08*(x0+.5))}fp.needsUpdate=true});if(kitchenInit.portal)kitchenInit.portal.material.opacity=.28+Math.sin(S0*2)*.1;
     const io=kitchenInit.iot;if(io){io.led.material.color.setStyle(((S0*1.5)%1)<.5?'#5fe07a':'#1f6a33');io.wv.forEach((w,i)=>{const k=(S0*.8+i/3)%1;w.scale.setScalar(.6+k*1.4);w.material.opacity=(1-k)*.7})}}
    {const c=kitchenInit.core;if(c){c.crys.rotation.y=S0*1.2;c.crys.position.y=4.55+Math.sin(S0*1.6)*.12;c.rings[0].rotation.z=S0*.8;c.rings[1].rotation.z=-S0*.6;c.cl.intensity=2.2+Math.sin(S0*4)*.4;c.mono.material.emissiveIntensity=1+Math.sin(S0*2.3)*.35}}
    const E=kitchenInit.env;if(E){const a=E.wp.array,b=E.w0;for(let i=0;i<a.length;i+=3){a[i+1]=b[i+1]+Math.sin(b[i]*.45+S0*1.2)*.06+Math.cos(b[i+2]*.6+S0*.9)*.05}E.wp.needsUpdate=true;
