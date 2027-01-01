@@ -2801,6 +2801,16 @@ svg.fsv.off{opacity:1;transform:none}
 #s-stats.k3fail .ixtk{filter:drop-shadow(0 10px 14px rgba(60,40,20,.25))}
 #s-stats.k3fail .ixst{background:rgba(255,252,246,.7);border-color:rgba(36,24,15,.12)}#s-stats.k3fail .ixst li{color:#1b1e19}#s-stats.k3fail .ixst b{color:#16181a}#s-stats.k3fail .ixsth{color:#6a5a48}#s-stats.k3fail .ixdots i{background:rgba(36,24,15,.12)}
 
+/* v4.98 flujos de Frig: nombre de cada flujo sobre su arco y el core al centro */
+#s-stats .ixb>.k3flows{position:absolute;inset:0;z-index:2;pointer-events:none}
+.k3flow{position:absolute;transform:translate(-50%,-50%) scale(.92);padding:3px 9px;border-radius:999px;background:rgba(27,22,18,.82);color:#ffd9b0;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .35s ease,transform .35s ease,background .35s ease}
+#s-stats.live.k3on .k3flow{opacity:.55}
+#s-stats.live.k3on .k3flow.on{opacity:1;transform:translate(-50%,-50%) scale(1.05);background:#e0703f;color:#fff}
+.k3flow.k3core{display:grid;justify-items:center;gap:1px;padding:6px 14px 7px;border-radius:12px;background:#1b1612;border:1.5px solid #ffb066;box-shadow:0 0 18px rgba(255,150,70,.45);color:#fff;text-transform:none}
+.k3flow.k3core b{font:700 14px 'Space Grotesk',sans-serif;letter-spacing:-.01em}.k3flow.k3core span{font:500 9.5px 'IBM Plex Mono',monospace;color:#ffcf9a}
+#s-stats.live.k3on .k3flow.k3core{opacity:1;transition-delay:2.4s}
+#s-stats.k3nar .k3flow:not(.k3core){display:none}
+
 /* Astro: respaldo de cifras si el 3D no carga */
 #s-stats .ixfall{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 #s-stats .ixfall>div{display:grid;padding:12px 16px;border-radius:12px;background:rgba(250,247,241,.9);border:1.5px solid #24180f;box-shadow:4px 4px 0 #24180f}

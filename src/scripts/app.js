@@ -1249,32 +1249,37 @@ function kitchenInit(cv,sec,o){const T=THREE;
  const shield=(x,y,z,ry,c1,c2)=>{const g=new T.Group();const d=new T.Mesh(new T.CylinderGeometry(.34,.34,.05,28),M(c1,{roughness:.6}));d.rotation.x=Math.PI/2;const h=new T.Mesh(new T.CylinderGeometry(.34,.34,.055,28,1,false,0,Math.PI),M(c2,{roughness:.6}));h.rotation.x=Math.PI/2;const b=new T.Mesh(new T.SphereGeometry(.08,14,10),steel);b.position.z=.04;const r=new T.Mesh(new T.TorusGeometry(.34,.025,8,28),steelD);g.add(d,h,b,r);g.position.set(x,y,z);g.rotation.y=ry;g.traverse(m=>{if(m.isMesh)m.castShadow=true});P.add(g)};
  const plateM=M('#f4f1ea',{roughness:.35});
  const dish=(x,y,z,cols)=>{const g=new T.Group();const p=new T.Mesh(new T.CylinderGeometry(.2,.15,.04,24),plateM);p.castShadow=true;g.add(p);cols.forEach((c,j)=>{const f=new T.Mesh(j?new T.SphereGeometry(.045+j*.014,10,8):new T.CylinderGeometry(.09,.11,.06,16),M(c,{roughness:.7}));f.position.set(j?Math.cos(j*2.1)*.07:0,.05,j?Math.sin(j*2.1)*.07:0);g.add(f)});g.position.set(x,y,z);P.add(g);return g};
- const SKIN=['#e8b894','#d8a07a','#c98d63','#a86f4a','#f0c8a8','#8a5a3a'],HAIR=['#3a2417','#c9a46a','#1d1b19','#7a3b1c','#e0c68a','#9a9a9a'];
- const people=[];
+ const SKIN=['#f1c6a2','#e2ad86','#c98d63','#a86f4a','#f6d2b6','#8a5a3a'],HAIR=['#3a2417','#c9a46a','#1d1b19','#8a3b1c','#e6c98a','#a8a29a'];
+ const people=[];const torsoG=new T.LatheGeometry([[0,.52],[.15,.53],[.145,.6],[.13,.68],[.16,.8],[.19,.9],[.17,.97],[.07,1.02],[0,1.03]].map(p=>new T.Vector2(p[0],p[1])),16);
+ const skirtG=new T.CylinderGeometry(.15,.2,.2,16,1,true),bootG=new T.SphereGeometry(.075,10,8),legG=new T.CylinderGeometry(.058,.052,.44,8),armG=new T.CylinderGeometry(.052,.042,.4,8),handG=new T.SphereGeometry(.052,10,8),shG=new T.SphereGeometry(.07,10,8),headG=new T.SphereGeometry(.165,20,16),eyeW=new T.SphereGeometry(.036,10,8),eyeP=new T.SphereGeometry(.02,8,6);
+ const white=new T.MeshStandardMaterial({color:'#fbf8f2',roughness:.4}),blush=new T.MeshBasicMaterial({color:'#e58a7a',transparent:true,opacity:.55});
  const person=(shirt,apron,hat,op)=>{op=op||{};const g=new T.Group(),k=people.length,skin=SKIN[(k*5+3)%SKIN.length],hair=op.hair||HAIR[(k*7+1)%HAIR.length];
   const shc=new T.Color(shirt),hh={};shc.getHSL(hh);shc.setHSL(hh.h,Math.min(1,hh.s*1.5+.2),Math.min(.55,Math.max(.28,hh.l)));shirt='#'+shc.getHexString();
-  const pants=M(op.pants||['#2a2826','#3b3024','#2c3440','#4a3a2a'][k%4],{roughness:.85}),shirtM=M(shirt,{roughness:.8}),skinM=M(skin,{roughness:.65}),hairM=M(hair,{roughness:.95});
-  for(const sx of[-.07,.07]){const l=new T.Mesh(new T.CylinderGeometry(.06,.055,.5,8),pants);l.position.set(sx,.25,0);g.add(l);const b=new T.Mesh(new T.BoxGeometry(.11,.06,.17),M('#2a1c12',{roughness:.7}));b.position.set(sx,.03,.03);g.add(b)}
-  const body=new T.Mesh(new T.CylinderGeometry(.17,.14,.56,12),shirtM);body.position.y=.78;g.add(body);
-  const belt=new T.Mesh(new T.CylinderGeometry(.145,.145,.05,12),M('#3a2616',{roughness:.6}));belt.position.y=.55;g.add(belt);
-  if(apron){const ap=new T.Mesh(new T.CylinderGeometry(.172,.18,.5,12,1,true,-1.05,2.1),M(apron,{roughness:.85,side:T.DoubleSide}));ap.position.y=.7;g.add(ap)}
-  const arms=[];for(const sx of[-1,1]){const a=new T.Group();a.position.set(sx*.2,1.0,0);const up=new T.Mesh(new T.CylinderGeometry(.05,.045,.44,8),shirtM);up.position.y=-.21;const hd=new T.Mesh(new T.SphereGeometry(.05,8,6),skinM);hd.position.y=-.45;a.add(up,hd);a.rotation.z=sx*.12;g.add(a);arms.push(a)}
-  const neck=new T.Mesh(new T.CylinderGeometry(.05,.06,.08,8),skinM);neck.position.y=1.08;g.add(neck);
-  const head=new T.Group();head.position.y=1.22;const hm=new T.Mesh(new T.SphereGeometry(.14,16,12),skinM);head.add(hm);
-  for(const sx of[-.05,.05]){const e=new T.Mesh(new T.SphereGeometry(.018,6,5),black);e.position.set(sx,.02,.128);head.add(e)}
-  const nose=new T.Mesh(new T.SphereGeometry(.022,6,5),skinM);nose.position.set(0,-.02,.14);head.add(nose);
-  if(op.helmet){const hl=new T.Mesh(new T.SphereGeometry(.155,16,10,0,Math.PI*2,0,Math.PI/2),steel);hl.position.y=.02;head.add(hl);const rim=new T.Mesh(new T.TorusGeometry(.152,.018,6,16),M('#8a6a3a',{metalness:.6,roughness:.4}));rim.rotation.x=Math.PI/2;rim.position.y=.02;head.add(rim);
-   for(const sx of[-1,1]){const h=new T.Mesh(new T.ConeGeometry(.035,.2,8),M('#efe6d2',{roughness:.5}));h.position.set(sx*.16,.1,0);h.rotation.z=-sx*.9;head.add(h)}}
-  else if(hat){const h=new T.Mesh(new T.CylinderGeometry(.13,.11,.2,14),M('#f7f4ee',{roughness:.8}));h.position.y=.17;head.add(h);const pf=new T.Mesh(new T.SphereGeometry(.15,14,8),M('#f7f4ee',{roughness:.8}));pf.scale.y=.45;pf.position.y=.28;head.add(pf)}
-  else{const hr=new T.Mesh(new T.SphereGeometry(.148,14,10,0,Math.PI*2,0,Math.PI/2.1),hairM);hr.position.set(0,.015,-.01);hr.rotation.x=-.15;head.add(hr);if(op.braid||k%3===0){const br=new T.Mesh(new T.CylinderGeometry(.035,.02,.3,6),hairM);br.position.set(0,-.12,-.13);br.rotation.x=.25;head.add(br)}}
-  if(op.beard||(!hat&&k%4===1)){const bd=new T.Mesh(new T.ConeGeometry(.1,.2,10),M(hair,{roughness:.95}));bd.position.set(0,-.13,.07);bd.rotation.x=Math.PI+.35;head.add(bd)}
+  const pants=M(op.pants||['#2a2826','#3b3024','#2c3440','#4a3a2a'][k%4],{roughness:.85}),shirtM=M(shirt,{roughness:.8}),skinM=M(skin,{roughness:.6}),hairM=M(hair,{roughness:.95}),bootM=M('#3a2516',{roughness:.6});
+  const legs=[];for(const sx of[-.075,.075]){const l=new T.Mesh(legG,pants);l.position.set(sx,.27,0);g.add(l);legs.push(l);const b=new T.Mesh(bootG,bootM);b.scale.set(1,.7,1.5);b.position.set(sx,.05,.03);g.add(b)}
+  const body=new T.Mesh(torsoG,shirtM);g.add(body);const skirt=new T.Mesh(skirtG,shirtM);skirt.position.y=.46;g.add(skirt);
+  const belt=new T.Mesh(new T.TorusGeometry(.148,.022,6,18),M('#3a2616',{roughness:.5}));belt.rotation.x=Math.PI/2;belt.position.y=.58;g.add(belt);const bk=new T.Mesh(new T.BoxGeometry(.06,.05,.02),M('#d9b45a',{metalness:.7,roughness:.3}));bk.position.set(0,.58,.15);g.add(bk);
+  if(apron){const ap=new T.Mesh(new T.CylinderGeometry(.165,.205,.5,14,1,true,-1,2),M(apron,{roughness:.85,side:T.DoubleSide}));ap.position.y=.62;g.add(ap)}
+  if(op.cloak){const ck=new T.Mesh(new T.CylinderGeometry(.2,.27,.62,14,1,true,Math.PI*.45,Math.PI*1.1),M(op.cloak,{roughness:.95,side:T.DoubleSide}));ck.position.y=.66;g.add(ck);const fur=new T.Mesh(new T.TorusGeometry(.18,.055,8,18),M('#d8c8a8',{roughness:1}));fur.rotation.x=Math.PI/2;fur.position.y=.96;g.add(fur)}
+  const arms=[];for(const sx of[-1,1]){const sh=new T.Mesh(shG,shirtM);sh.position.set(sx*.19,.92,0);g.add(sh);const a=new T.Group();a.position.set(sx*.2,.92,0);const up=new T.Mesh(armG,shirtM);up.position.y=-.2;const hd=new T.Mesh(handG,skinM);hd.position.y=-.42;a.add(up,hd);a.rotation.z=sx*.14;g.add(a);arms.push(a)}
+  const head=new T.Group();head.position.y=1.2;const hm=new T.Mesh(headG,skinM);hm.scale.set(1,.96,.95);head.add(hm);
+  for(const sx of[-1,1]){const ew=new T.Mesh(eyeW,white);ew.position.set(sx*.058,.015,.138);ew.scale.z=.6;head.add(ew);const ep=new T.Mesh(eyeP,black);ep.position.set(sx*.058,.012,.156);head.add(ep);const br=new T.Mesh(new T.BoxGeometry(.055,.014,.012),hairM);br.position.set(sx*.058,.065,.145);br.rotation.z=-sx*.18;head.add(br);const ck=new T.Mesh(new T.CircleGeometry(.026,12),blush);ck.position.set(sx*.095,-.035,.135);ck.rotation.y=sx*.5;head.add(ck)}
+  const nose=new T.Mesh(new T.SphereGeometry(.026,8,6),skinM);nose.position.set(0,-.015,.16);head.add(nose);
+  const mouth=new T.Mesh(new T.TorusGeometry(.03,.007,5,10,Math.PI),M('#6a2a20',{roughness:.6}));mouth.position.set(0,-.06,.15);mouth.rotation.z=Math.PI;head.add(mouth);
+  for(const sx of[-1,1]){const ear=new T.Mesh(new T.SphereGeometry(.035,8,6),skinM);ear.scale.set(.6,1,1);ear.position.set(sx*.162,0,0);head.add(ear)}
+  if(op.helmet){const hl=new T.Mesh(new T.SphereGeometry(.178,18,10,0,Math.PI*2,0,Math.PI/2),steel);hl.position.y=.03;head.add(hl);const rim=new T.Mesh(new T.TorusGeometry(.174,.02,6,18),M('#8a6a3a',{metalness:.6,roughness:.4}));rim.rotation.x=Math.PI/2;rim.position.y=.03;head.add(rim);const ng=new T.Mesh(new T.BoxGeometry(.03,.12,.03),steelD);ng.position.set(0,.0,.17);head.add(ng);
+   for(const sx of[-1,1]){const h=new T.Mesh(new T.ConeGeometry(.04,.24,8),M('#efe6d2',{roughness:.5}));h.position.set(sx*.18,.13,0);h.rotation.z=-sx*.85;head.add(h)}}
+  else if(hat){const h=new T.Mesh(new T.CylinderGeometry(.15,.13,.2,16),M('#f7f4ee',{roughness:.8}));h.position.y=.19;head.add(h);const pf=new T.Mesh(new T.SphereGeometry(.18,16,8),M('#f7f4ee',{roughness:.8}));pf.scale.y=.5;pf.position.y=.31;head.add(pf);const nk=new T.Mesh(new T.TorusGeometry(.08,.025,6,14),M('#c9462c',{roughness:.7}));nk.rotation.x=Math.PI/2;nk.position.y=-.18;head.add(nk)}
+  else{const hr=new T.Mesh(new T.SphereGeometry(.172,16,12,0,Math.PI*2,0,Math.PI/2.05),hairM);hr.position.set(0,.02,-.012);hr.rotation.x=-.2;head.add(hr);
+   const style=op.braid?1:k%4;if(style===1){for(const sx of[-1,1]){const br=new T.Mesh(new T.CylinderGeometry(.035,.02,.34,6),hairM);br.position.set(sx*.13,-.14,-.02);br.rotation.z=sx*.12;head.add(br)}}else if(style===2){const bun=new T.Mesh(new T.SphereGeometry(.08,10,8),hairM);bun.position.set(0,.13,-.13);head.add(bun)}else if(style===3){const tail=new T.Mesh(new T.ConeGeometry(.05,.3,8),hairM);tail.position.set(0,-.08,-.17);tail.rotation.x=.4;head.add(tail)}}
+  if(op.beard||(!hat&&k%4===1)){const bd=new T.Mesh(new T.SphereGeometry(.12,12,10,0,Math.PI*2,Math.PI*.45,Math.PI*.55),hairM);bd.position.set(0,-.03,.035);head.add(bd);const ms=new T.Mesh(new T.TorusGeometry(.045,.016,6,12,Math.PI),hairM);ms.position.set(0,-.035,.155);head.add(ms)}
   g.add(head);
-  if(op.tray){const tr=new T.Group();const t=new T.Mesh(new T.CylinderGeometry(.2,.2,.02,18),steel);tr.add(t);const d=new T.Mesh(new T.CylinderGeometry(.1,.08,.03,14),plateM);d.position.y=.025;tr.add(d);const f=new T.Mesh(new T.SphereGeometry(.05,8,6),M('#c75b39',{roughness:.7}));f.position.y=.06;tr.add(f);tr.position.set(0,-.47,.05);arms[1].add(tr);arms[1].rotation.x=-1.3}
-  if(op.mug){const m=new T.Mesh(new T.CylinderGeometry(.045,.04,.1,10),woodD);m.position.set(0,-.48,.03);arms[1].add(m)}
-  const olM=kitchenInit.olM||(kitchenInit.olM=new T.MeshBasicMaterial({color:'#2a1c12',side:T.BackSide}));const ol=m=>{const c=new T.Mesh(m.geometry,olM);c.position.copy(m.position);c.rotation.copy(m.rotation);c.scale.copy(m.scale).multiplyScalar(1.2);m.parent.add(c)};
-  [body,hm].forEach(ol);arms.forEach(a=>ol(a.children[0]));g.children.filter(c=>c.geometry&&c.geometry.type==='CylinderGeometry'&&c.position.y<.3).forEach(ol);
-  const blob=new T.Mesh(kitchenInit.blobG||(kitchenInit.blobG=new T.CircleGeometry(.28,18)),kitchenInit.blobM||(kitchenInit.blobM=new T.MeshBasicMaterial({color:'#000',transparent:true,opacity:.22,depthWrite:false})));blob.rotation.x=-Math.PI/2;blob.position.y=.012;g.add(blob);
-  g.traverse(m=>{if(m.isMesh&&m.material!==olM&&m!==blob)m.castShadow=true});g.scale.setScalar(1.3);P.add(g);g.userData={arms,head,role:op.role||'',ph:k*1.37};people.push(g);return g};
+  if(op.tray){const tr=new T.Group();const t=new T.Mesh(new T.CylinderGeometry(.2,.2,.02,18),steel);tr.add(t);const d=new T.Mesh(new T.CylinderGeometry(.1,.08,.03,14),plateM);d.position.y=.025;tr.add(d);const f=new T.Mesh(new T.SphereGeometry(.05,8,6),M('#c75b39',{roughness:.7}));f.position.y=.06;tr.add(f);tr.position.set(0,-.44,.05);arms[1].add(tr);arms[1].rotation.x=-1.3}
+  if(op.mug){const m=new T.Mesh(new T.CylinderGeometry(.05,.045,.11,10),woodD);m.position.set(0,-.45,.04);arms[1].add(m);const fo=new T.Mesh(new T.SphereGeometry(.045,8,6),white);fo.scale.y=.5;fo.position.set(0,-.39,.04);arms[1].add(fo)}
+  const olM=kitchenInit.olM||(kitchenInit.olM=new T.MeshBasicMaterial({color:'#2a1c12',side:T.BackSide}));const ol=m=>{const c=new T.Mesh(m.geometry,olM);c.position.copy(m.position);c.rotation.copy(m.rotation);c.scale.copy(m.scale).multiplyScalar(1.14);m.parent.add(c)};
+  [body,hm,skirt].forEach(ol);arms.forEach(a=>ol(a.children[0]));legs.forEach(ol);
+  const blob=new T.Mesh(kitchenInit.blobG||(kitchenInit.blobG=new T.CircleGeometry(.3,18)),kitchenInit.blobM||(kitchenInit.blobM=new T.MeshBasicMaterial({color:'#000',transparent:true,opacity:.22,depthWrite:false})));blob.rotation.x=-Math.PI/2;blob.position.y=.012;g.add(blob);
+  g.traverse(m=>{if(m.isMesh&&m.material!==olM&&m!==blob&&m.material!==blush)m.castShadow=true});g.scale.setScalar(1.3);P.add(g);g.userData={arms,head,role:op.role||'',ph:k*1.37};people.push(g);return g};
  const lantern=(x,y,z,arr)=>{box(.2,.28,.2,M('#2a2420',{metalness:.4,roughness:.5}),x,y,z);const gl=new T.Mesh(new T.BoxGeometry(.15,.2,.15),new T.MeshBasicMaterial({color:'#ffc06a',toneMapped:false}));gl.position.set(x,y,z);P.add(gl);const l=new T.PointLight('#ffb35c',1.1,4,2);l.position.set(x,y-.2,z);P.add(l);arr.push([l,Math.random()*9])};
  const lanterns=[],jc=['#c9462c','#e6b23a','#6e8f3a','#8a2f1f','#d98b3a','#2f5a2e'];
  /* ===== COCINA (atrás, elevada) ===== */
@@ -1362,20 +1367,38 @@ function kitchenInit(cv,sec,o){const T=THREE;
  /* muelle */
  const deckM=pl([1,4]);box(1.6,.12,6,deckM,-4.2,-.32,10.2);for(let i=0;i<6;i++)for(const dx of[-.72,.72])cy(.08,.08,1.2,woodD,-4.2+dx,-.8,7.6+i*1.1,8);
  /* drakkar */
+ /* drakkar: casco de tablones superpuestos con arrufo, proa y popa curvas con cabeza de dragón, remos, escudos, vela inflada y tripulación */
  const ship=new T.Group();
- const hull=new T.Mesh(new T.SphereGeometry(1,32,14,0,Math.PI*2,Math.PI/2,Math.PI/2),M('#5b3a22',{roughness:.75,map:mk(512,512,plankF,[1,6])}));hull.scale.set(4.2,1,1.05);hull.castShadow=true;
- const rim=new T.Mesh(new T.TorusGeometry(1,.06,8,48),woodD);rim.rotation.x=Math.PI/2;rim.scale.set(4.2,1.05,1);
- const prow=new T.Mesh(new T.TorusGeometry(.7,.09,8,20,Math.PI*.9),woodD);prow.position.set(4.1,.55,0);prow.rotation.z=-.3;
- const stern=prow.clone();stern.position.x=-4.1;stern.rotation.z=Math.PI+.3;
- const head=new T.Mesh(new T.ConeGeometry(.16,.4,8),woodD);head.position.set(4.55,1.25,0);head.rotation.z=-1.2;
- const mast=new T.Mesh(new T.CylinderGeometry(.07,.09,3.6,10),woodD);mast.position.y=1.7;
- const sailT=cvt(256,256,(x,w,h)=>{for(let i=0;i<8;i++){x.fillStyle=i%2?'#efe6d2':'#9c2b1f';x.fillRect(i*32,0,32,h)}x.fillStyle='rgba(0,0,0,.08)';for(let i=0;i<40;i++)x.fillRect(0,hs(i,2)*h,w,1)}).t;
- const sail=new T.Mesh(new T.PlaneGeometry(2.6,2,8,4),M('#ffffff',{map:sailT,roughness:.9,side:T.DoubleSide}));sail.position.set(0,2.2,.05);sail.rotation.y=Math.PI/2;sail.castShadow=true;
- const yard=new T.Mesh(new T.CylinderGeometry(.05,.05,3,8),woodD);yard.position.set(0,3.25,0);yard.rotation.x=Math.PI/2;
- ship.add(hull,rim,prow,stern,head,mast,sail,yard);
- for(let i=0;i<9;i++)for(const sd of[-1,1]){const x=-3+i*.75,zz=sd*Math.sqrt(Math.max(0,1-(x/4.2)**2))*1.05;const sh=new T.Mesh(new T.CylinderGeometry(.22,.22,.04,18),M(['#9c2b1f','#e8dcc2','#1f4d6b','#d9b45a'][(i+(sd>0?1:0))%4],{roughness:.6}));sh.rotation.x=Math.PI/2;sh.position.set(x,.08,zz+sd*.03);ship.add(sh)}
- for(let k=0;k<4;k++){const cr=new T.Mesh(new T.BoxGeometry(.5,.4,.5),M('#c9a06a',{roughness:.85,map:mk(256,256,plankF,[1,1])}));cr.position.set(-2+k*.7,.0+(k%2)*.4,0);cr.castShadow=true;ship.add(cr)}
- ship.position.set(-.4,-.5,9.9);ship.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});S.add(ship);
+ const strakeT=mk(512,256,(x,w,h)=>{const n=7;for(let i=0;i<n;i++){const y0=i*h/n,l=28+hs(i,5)*8;x.fillStyle=`hsl(26,42%,${l}%)`;x.fillRect(0,y0,w,h/n);x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,y0+h/n-5,w,5);x.fillStyle='rgba(255,220,170,.12)';x.fillRect(0,y0+2,w,3);for(let k=0;k<60;k++){x.fillStyle='rgba(0,0,0,.08)';x.fillRect(hs(i,k)*w,y0+hs(k,i)*h/n,20+hs(i,k+2)*60,1)}for(let k=0;k<14;k++){x.fillStyle='#2a1a10';x.beginPath();x.arc(k*w/14+10,y0+h/n-8,2.2,0,7);x.fill()}}},[3,1]);
+ {const L=8.4,B=1.15,D=.85,NU=48,NT=14,pos=[],uvs=[],idx=[],col=[];
+  const bw=u=>B*Math.pow(Math.max(0,1-u*u),.62)+.03,dp=u=>D*Math.pow(Math.max(0,1-u*u),.3)+.05,sheer=u=>.75*Math.pow(Math.abs(u),3.2);
+  for(let i=0;i<=NU;i++){const u=i/NU*2-1,b=bw(u),d=dp(u),s_=sheer(u);for(let j=0;j<=NT;j++){const th=(j/NT-.5)*Math.PI,y=s_-d*Math.cos(th)+D;pos.push(u*L/2,y,b*Math.sin(th));uvs.push(i/NU,j/NT);const w=Math.min(1,Math.max(0,(D*.55-y)/(D*.4)));col.push(1-w*.45,1-w*.4,1-w*.5)}}
+  for(let i=0;i<NU;i++)for(let j=0;j<NT;j++){const a=i*(NT+1)+j,b=a+NT+1;idx.push(a,b,a+1,b,b+1,a+1)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();
+  const hull=new T.Mesh(g,new T.MeshStandardMaterial({map:strakeT,color:'#d8b48c',vertexColors:true,side:T.DoubleSide,roughness:.7,envMap:ENV,envMapIntensity:.5,bumpMap:strakeT,bumpScale:.03}));ship.add(hull);
+  const deck=new T.Mesh(new T.PlaneGeometry(L*.78,B*1.5),M('#ffffff',{map:mk(512,512,plankF,[4,1])}));deck.rotation.x=-Math.PI/2;deck.position.y=D*.62;ship.add(deck);
+  const tube=(pts,r,m)=>new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),40,r,8,false),m||woodD);
+  for(const sd of[-1,1]){const pts=[];for(let i=3;i<=NU-3;i++){const u=i/NU*2-1;pts.push([u*L/2,sheer(u)+D+.02,sd*bw(u)])}ship.add(tube(pts,.045))}
+  ship.add(tube([[L/2-.35,D+.55,0],[L/2+.15,D+1.1,0],[L/2+.45,D+1.8,0],[L/2+.2,D+2.3,0]],.1));
+  ship.add(tube([[-L/2+.35,D+.55,0],[-L/2-.15,D+1.1,0],[-L/2-.45,D+1.7,0],[-L/2-.2,D+2.05,0],[-L/2+.05,D+1.9,0]],.1));
+  const dh=new T.Group();const skull=new T.Mesh(new T.SphereGeometry(.2,14,10),woodD);skull.scale.set(1.3,1,.9);const snout=new T.Mesh(new T.ConeGeometry(.13,.42,8),woodD);snout.rotation.z=-Math.PI/2;snout.position.x=.32;const jaw=new T.Mesh(new T.ConeGeometry(.08,.32,6),woodD);jaw.rotation.z=-Math.PI/2-.35;jaw.position.set(.26,-.1,0);
+  for(const sz of[-1,1]){const e=new T.Mesh(new T.SphereGeometry(.035,6,5),new T.MeshBasicMaterial({color:'#ffb347',toneMapped:false}));e.position.set(.12,.08,sz*.15);dh.add(e);const hn=new T.Mesh(new T.ConeGeometry(.04,.22,6),woodD);hn.position.set(-.08,.2,sz*.08);hn.rotation.z=.6;dh.add(hn)}
+  dh.add(skull,snout,jaw);dh.position.set(L/2+.32,D+2.42,0);dh.rotation.z=-.15;ship.add(dh);
+  const mast=new T.Mesh(new T.CylinderGeometry(.06,.085,3.9,10),woodD);mast.position.y=D+1.9;ship.add(mast);
+  const yard=new T.Mesh(new T.CylinderGeometry(.045,.045,3.2,8),woodD);yard.rotation.x=Math.PI/2;yard.position.set(.05,D+3.55,0);ship.add(yard);
+  const rope=new T.LineBasicMaterial({color:'#2a2018'});for(const p of[[L/2-.5,D+.6,0],[-L/2+.5,D+.6,0],[0,D+.6,B],[0,D+.6,-B]])ship.add(new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0,D+3.8,0),new T.Vector3(...p)]),rope));
+  kitchenInit.shipDims={L,B,D,bw,sheer}}
+ const sailT=cvt(512,384,(x,w,h)=>{const sw=w/7;for(let i=0;i<7;i++){x.fillStyle=i%2?'#eadfc6':'#a8301f';x.fillRect(i*sw,0,sw,h)}for(let i=0;i<260;i++){x.fillStyle=`rgba(${hs(i,1)<.5?'60,25,10':'255,240,215'},.06)`;x.fillRect(hs(i,2)*w,hs(i,3)*h,30+hs(i,4)*60,2)}x.strokeStyle='rgba(60,30,15,.35)';x.lineWidth=3;x.strokeRect(2,2,w-4,h-4);for(let k=1;k<4;k++){x.beginPath();x.moveTo(0,k*h/4);x.lineTo(w,k*h/4);x.stroke()}}).t;
+ const sail=new T.Mesh(new T.PlaneGeometry(2.9,2.2,14,10),M('#ffffff',{map:sailT,roughness:.9,side:T.DoubleSide}));sail.rotation.y=Math.PI/2;sail.position.set(.18,.85+2.42,0);ship.add(sail);
+ {const sp=sail.geometry.attributes.position;for(let i=0;i<sp.count;i++){const x0=sp.getX(i),y0=sp.getY(i);sp.setZ(i,(1-(x0/1.45)**2)*(1-((y0-.2)/1.3)**2)*.38)}sp.needsUpdate=true;sail.geometry.computeVertexNormals()}
+ {const {L,B,D,bw,sheer}=kitchenInit.shipDims;const SC=['#9c2b1f','#e8dcc2','#1f4d6b','#d9b45a','#2f5a2e'];const oarM=M('#a07850',{roughness:.8});kitchenInit.oars=[];
+  for(let i=0;i<8;i++)for(const sd of[-1,1]){const u=-.72+i*.2,x=u*L/2,z=sd*bw(u),y=sheer(u)+D+.05;
+   const sg=new T.Group();const d=new T.Mesh(new T.CylinderGeometry(.19,.19,.035,20),M(SC[(i+(sd>0?2:0))%5],{roughness:.6}));d.rotation.x=Math.PI/2;const hb=new T.Mesh(new T.CylinderGeometry(.19,.19,.037,20,1,false,0,Math.PI),M(SC[(i+3)%5],{roughness:.6}));hb.rotation.x=Math.PI/2;const bs=new T.Mesh(new T.SphereGeometry(.05,10,8),steel);bs.position.z=.03;const rm=new T.Mesh(new T.TorusGeometry(.19,.015,6,20),steelD);sg.add(d,hb,bs,rm);sg.position.set(x,y-.06,z+sd*.02);sg.rotation.y=sd>0?0:Math.PI;ship.add(sg);
+   if(i%2===0){const og=new T.Group();og.position.set(x+.1,y-.12,z);const oar=new T.Mesh(new T.CylinderGeometry(.018,.022,2.2,6),oarM);oar.rotation.x=sd*1.15;oar.position.set(0,-.42,sd*.9);const bl=new T.Mesh(new T.BoxGeometry(.05,.34,.13),oarM);bl.position.set(0,-.86,sd*1.8);bl.rotation.x=sd*1.15;og.add(oar,bl);ship.add(og);kitchenInit.oars.push([og,sd,i])}}
+  for(let k=0;k<3;k++){const cr=new T.Mesh(new T.BoxGeometry(.42,.36,.42),M('#c9a06a',{roughness:.85,map:mk(256,256,plankF,[1,1])}));cr.position.set(-1.9+k*.5,D*.62+.18+(k===1?.36:0),k===1?-.05:.1);ship.add(cr)}
+  const keepP=P;P=ship;const cw=[person('#7a2e1f',null,0,{helmet:1,beard:1}),person('#2f4a5a',null,0,{braid:1}),person('#6b5a3a',null,0,{helmet:1})];P=keepP;
+  cw[0].position.set(1.2,D*.62,0);cw[0].rotation.y=Math.PI/2;cw[1].position.set(2.4,D*.62,.2);cw[1].rotation.y=-Math.PI/2;cw[2].position.set(-.9,D*.62,-.25);cw[2].rotation.y=Math.PI/2;cw.forEach(c=>{c.scale.setScalar(1);c.userData.role='crew'})}
+ ship.position.set(-.2,-1.05,10.2);ship.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});S.add(ship);
  for(let k=0;k<5;k++)box(.5,.42,.5,M('#c9a06a',{roughness:.85,map:mk(256,256,plankF,[1,1])}),-4.2+(k%2)*.4-.2,-.05+Math.floor(k/2)*.42,7.8+(k%3)*.3);
  const porter=person('#5a4a3a',null,0,{helmet:1,beard:1});porter.userData.arms.forEach(a=>a.rotation.x=-1.1);porter.position.set(-4.2,-.26,9);const porterBox=box(.4,.32,.4,M('#c9a06a',{roughness:.85}),0,0,0);
  /* patio con fogata a la izquierda */
@@ -1392,7 +1415,7 @@ function kitchenInit(cv,sec,o){const T=THREE;
  const barrelM=M('#7a5233',{roughness:.8,map:mk(256,256,plankF,[2,1])});const barrel=(x,y,z,lay)=>{const b=cy(.32,.32,.8,barrelM,x,y,z,18);if(lay)b.rotation.z=Math.PI/2;for(const d of[-.25,.25]){const r=new T.Mesh(new T.TorusGeometry(.33,.025,6,18),steelD);r.position.copy(b.position);if(lay){r.rotation.y=Math.PI/2;r.position.x+=d}else{r.rotation.x=Math.PI/2;r.position.y+=d}P.add(r)}return b};
  barrel(-1.3,.36,-2.5,1);barrel(-.4,.36,-2.5,1);barrel(.5,.36,-2.5,1);barrel(-.85,.95,-2.5,1);barrel(.05,.95,-2.5,1);barrel(1.5,.4,-2.4);barrel(1.5,.4,1.8);barrel(-1.5,.4,2.4);
  for(let k=0;k<4;k++){cy(.17,.15,.06,wood,-1.2+k*.7,.62,-.5,14);cy(.035,.035,.6,woodD,-1.2+k*.7,.3,-.5,8)}
- const bart=person('#3a2417','#e0703f',0,{role:'cook',beard:1});bart.position.set(-.2,0,-1.95);const dr=[person('#4a6a8a',null,0,{mug:1,role:'guest',helmet:1,beard:1}),person('#9a7a52',null,0,{mug:1,role:'guest',braid:1})];dr[0].position.set(-.8,-.1,-.3);dr[0].rotation.y=Math.PI;dr[1].position.set(.6,-.1,-.3);dr[1].rotation.y=Math.PI;guests.push(...dr);
+ const bart=person('#3a2417','#e0703f',0,{role:'cook',beard:1});bart.position.set(-.2,0,-1.95);const dr=[person('#4a6a8a',null,0,{mug:1,role:'guest',helmet:1,beard:1,cloak:'#5a3a22'}),person('#9a7a52',null,0,{mug:1,role:'guest',braid:1})];dr[0].position.set(-.8,-.1,-.3);dr[0].rotation.y=Math.PI;dr[1].position.set(.6,-.1,-.3);dr[1].rotation.y=Math.PI;guests.push(...dr);
  for(let k=0;k<3;k++)cy(.06,.055,.15,woodD,-.9+k*.7,1.12,-1.1,12);
  const ban=(x,y,z,ry,c)=>{const t=cvt(128,256,(x2,w,h)=>{x2.fillStyle=c;x2.fillRect(0,0,w,h-30);x2.beginPath();x2.moveTo(0,h-30);x2.lineTo(w/2,h);x2.lineTo(w,h-30);x2.fill();x2.strokeStyle='#e8c98a';x2.lineWidth=6;x2.beginPath();x2.moveTo(w/2,40);x2.lineTo(w/2,180);x2.moveTo(w/2,70);x2.lineTo(w/2+30,40);x2.moveTo(w/2,110);x2.lineTo(w/2-30,80);x2.stroke()}).t;const m=new T.Mesh(new T.PlaneGeometry(.6,1.2),M('#ffffff',{map:t,transparent:true,alphaTest:.5,side:T.DoubleSide,roughness:.9}));m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=true;P.add(m);return m};
  const banners=[ban(-1,1.9,-2.86,0,'#9c2b1f'),ban(1,1.9,-2.86,0,'#1f4d6b')];
@@ -1411,12 +1434,30 @@ function kitchenInit(cv,sec,o){const T=THREE;
   const bI=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),M('#44602c',{roughness:.9}),bp.length),fI=new T.InstancedMesh(new T.SphereGeometry(.06,6,5),M('#ffffff',{roughness:.6}),bp.length*3);const o3=new T.Object3D(),col=new T.Color(),fc=['#e8d54a','#e0703f','#f3efe6','#c9462c','#b58ad8'];let fi=0;
   bp.forEach(([x,z,r,i],k)=>{o3.position.set(x,-.5+r*.5,z);o3.scale.set(r*1.3,r*.8,r*1.3);o3.rotation.set(0,i,0);o3.updateMatrix();bI.setMatrixAt(k,o3.matrix);bI.setColorAt(k,col.set(['#3f5a28','#4e6b30','#5b7a34','#36502a'][i%4]));for(let j=0;j<3;j++){o3.position.set(x+(hs(i,j+60)-.5)*1.4,-.47,z+(hs(i,j+63)-.5)*1.4);o3.scale.setScalar(1);o3.updateMatrix();fI.setMatrixAt(fi,o3.matrix);fI.setColorAt(fi,col.set(fc[(i+j)%5]));fi++}});
   [bI,fI].forEach(m=>{m.castShadow=true;m.receiveShadow=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;S.add(m)})}
- /* flujo de datos de Frig: pulsos de luz que viajan de la caja a la cocina, de la cocina al salón y de la caja a la bodega */
- {const pg=new T.SphereGeometry(.16,14,12),pm=new T.MeshBasicMaterial({color:'#ffb066',toneMapped:false}),rm=new T.MeshBasicMaterial({color:'#ffb066',transparent:true,opacity:.8,toneMapped:false,depthWrite:false,side:T.DoubleSide});
-  const caja=new T.Vector3(-2.6,1.8,3.3),kds=new T.Vector3(4.4,3.0,-6.2),salon=new T.Vector3(1.8,1.4,1.9),bod=new T.Vector3(-4,2.4,-4.2),bar=new T.Vector3(10,1.6,-1.6);
-  const arcs=[[caja,kds],[kds,salon],[caja,bod],[caja,bar]].map(([a,b],i)=>{const m=a.clone().add(b).multiplyScalar(.5);m.y+=3.2;const cur=new T.QuadraticBezierCurve3(a,m,b);const line=new T.Mesh(new T.TubeGeometry(cur,48,.04,6,false),new T.MeshBasicMaterial({color:'#ff9a4a',transparent:true,opacity:.5,toneMapped:false,depthWrite:false}));S.add(line);
-   const dots=[0,1,2].map(()=>{const d=new T.Mesh(pg,pm);S.add(d);return d});const ring=new T.Mesh(new T.RingGeometry(.25,.36,28),rm.clone());ring.rotation.x=-Math.PI/2;ring.position.copy(b);S.add(ring);return{cur,dots,ring,ph:i*.6,line}});
-  kitchenInit.arcs=arcs}
+ /* FRIG CORE: la piedra rúnica al centro; todos los flujos del local pasan por ella */
+ {const CX=7.4,CZ=5.1,g=new T.Group();g.position.set(CX,-.5,CZ);
+  const stoneM=M('#5e5750',{roughness:.9});const base=new T.Mesh(new T.CylinderGeometry(1.25,1.4,.3,8),stoneM);base.position.y=.15;g.add(base);const base2=new T.Mesh(new T.CylinderGeometry(.95,1.05,.25,8),stoneM);base2.position.y=.42;g.add(base2);
+  const runeT=cvt(256,512,(x,w,h)=>{x.fillStyle='#4a443e';x.fillRect(0,0,w,h);for(let i=0;i<900;i++){x.fillStyle=`rgba(${hs(i,1)<.5?'0,0,0':'255,255,255'},.06)`;x.fillRect(hs(i,2)*w,hs(i,3)*h,3,3)}x.strokeStyle='#ffb066';x.lineWidth=7;x.lineCap='round';const R_=[[[0,0],[0,1],[.6,.3]],[[0,0],[0,1],[.5,.6],[0,.5]],[[0,1],[0,0],[.5,.35],[.5,1]],[[.2,0],[.2,1],[.6,.7]],[[0,0],[.5,.5],[0,1]]];R_.forEach((r,i)=>{x.beginPath();r.forEach(([a,b],j)=>{const px=w*.32+a*w*.4,py=40+i*92+b*70;j?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()})}).t;
+  const glowT=cvt(256,512,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);x.strokeStyle='#ffb066';x.lineWidth=9;x.lineCap='round';const R_=[[[0,0],[0,1],[.6,.3]],[[0,0],[0,1],[.5,.6],[0,.5]],[[0,1],[0,0],[.5,.35],[.5,1]],[[.2,0],[.2,1],[.6,.7]],[[0,0],[.5,.5],[0,1]]];R_.forEach((r,i)=>{x.beginPath();r.forEach(([a,b],j)=>{const px=w*.32+a*w*.4,py=40+i*92+b*70;j?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()})}).t;
+  const mono=new T.Mesh(new T.CylinderGeometry(.42,.62,2.9,4),new T.MeshStandardMaterial({map:runeT,emissiveMap:glowT,emissive:new T.Color('#ff8a3a'),emissiveIntensity:1.2,roughness:.85,envMap:ENV,envMapIntensity:.4}));mono.rotation.y=Math.PI/4;mono.position.y=2.0;g.add(mono);
+  const cap=new T.Mesh(new T.ConeGeometry(.45,.5,4),stoneM);cap.rotation.y=Math.PI/4;cap.position.y=3.7;g.add(cap);
+  const crys=new T.Mesh(new T.OctahedronGeometry(.36,0),new T.MeshStandardMaterial({color:'#ffb066',emissive:new T.Color('#ff7a2a'),emissiveIntensity:1.6,roughness:.2,metalness:.1,transparent:true,opacity:.92}));crys.position.y=4.55;g.add(crys);
+  const rings=[0,1].map(i=>{const r=new T.Mesh(new T.TorusGeometry(.8+i*.35,.025,8,48),new T.MeshBasicMaterial({color:'#ffb066',transparent:true,opacity:.7,toneMapped:false}));r.position.y=4.55;r.rotation.x=Math.PI/2+.4*(i?1:-1);g.add(r);return r});
+  const cl=new T.PointLight('#ff9a4a',2.4,9,2);cl.position.y=4.5;g.add(cl);
+  for(let k=0;k<6;k++){const a=k/6*Math.PI*2;const st=new T.Mesh(new T.DodecahedronGeometry(.18,0),stoneM);st.position.set(Math.cos(a)*1.55,.1,Math.sin(a)*1.55);g.add(st)}
+  g.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});S.add(g);
+  const hub=new T.Vector3(CX,4.05,CZ);
+  const Z={caja:new T.Vector3(-2.7,1.9,3.5),cocina:new T.Vector3(4.4,3.0,-6.2),salon:new T.Vector3(1.8,1.5,1.9),bodega:new T.Vector3(-4,2.5,-4.2),barra:new T.Vector3(10,1.8,-1.6),muelle:new T.Vector3(-4.2,.4,8.6),terraza:new T.Vector3(-7.6,1.4,3.2)};
+  const FL=[['caja','in','Pedido'],['cocina','out','Comanda'],['salon','out','Mesa lista'],['caja','out','Boleta'],['bodega','out','Stock'],['barra','in','Barra'],['muelle','out','Proveedores'],['terraza','in','Pedido QR']];
+  const pg=new T.SphereGeometry(.15,12,10),pm=new T.MeshBasicMaterial({color:'#ffb066',toneMapped:false});
+  const FLB=document.createElement('div');FLB.className='k3flows';sec.querySelector('.ixb').appendChild(FLB);
+  const arcs=FL.map(([z,dir,name],i)=>{const a0=dir==='in'?Z[z]:hub,b0=dir==='in'?hub:Z[z],off=(z==='caja'&&dir==='out')?1.2:0;const m=a0.clone().add(b0).multiplyScalar(.5);m.y+=2.6+off;const cur=new T.QuadraticBezierCurve3(a0,m,b0);
+   const line=new T.Mesh(new T.TubeGeometry(cur,48,.035,6,false),new T.MeshBasicMaterial({color:dir==='in'?'#ff9a4a':'#ffd08a',transparent:true,opacity:.45,toneMapped:false,depthWrite:false}));S.add(line);
+   const dots=[0,1,2].map(()=>{const d=new T.Mesh(pg,pm);S.add(d);return d});const ring=new T.Mesh(new T.RingGeometry(.25,.36,28),new T.MeshBasicMaterial({color:'#ffb066',transparent:true,opacity:0,toneMapped:false,depthWrite:false,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.copy(b0);S.add(ring);
+   const chip=document.createElement('div');chip.className='k3flow';chip.style.setProperty('--k',i);chip.textContent=name;FLB.appendChild(chip);
+   return{cur,dots,ring,ph:i*.43,line,chip,mid:cur.getPoint(.5)}});
+  const coreChip=document.createElement('div');coreChip.className='k3flow k3core';coreChip.innerHTML='<b>Frig core</b><span>todo pasa por aquí</span>';FLB.appendChild(coreChip);
+  kitchenInit.arcs=arcs;kitchenInit.core={mono,crys,rings,cl,hub,coreChip,FLB}}
  kitchenInit.env={water,wp,w0,ship,sail,porter,porterBox,pitF,pitL,emb,embP,embG,PX,PZ0,banners};
  /* ===== luces ===== */
  S.add(new T.HemisphereLight('#ffe8c8','#2e3a22',.3));{const fill=new T.DirectionalLight('#9fb8d8',.35);fill.position.set(14,8,-10);S.add(fill)}
@@ -1438,14 +1479,16 @@ function kitchenInit(cv,sec,o){const T=THREE;
  const v=new T.Vector3();let W=1,H=1;
  let OX=0,OY=0;const place=()=>{const L=labs.map(l=>{v.copy(l.a).project(C);return{l,x:(v.x+1)/2*W+OX,y:(1-v.y)/2*H+OY,w:l.d.offsetWidth||150,h:(l.d.offsetHeight||60)+12}});
   for(let it=0;it<30;it++){let mv=false;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],ox=(a.w+b.w)/2+8-Math.abs(a.x-b.x),oy=(a.h+b.h)/2-Math.abs((a.y-a.h/2)-(b.y-b.h/2));if(ox>0&&oy>0){mv=true;if(ox<oy*1.2){const d=ox/2*(a.x<b.x?-1:1);a.x+=d;b.x-=d}else{const d=oy/2*(a.y<b.y?-1:1);a.y+=d;b.y-=d}}}if(!mv)break}
-  L.forEach(o=>{o.l.d.style.left=o.x.toFixed(1)+'px';o.l.d.style.top=o.y.toFixed(1)+'px'})};
+  L.forEach(o=>{o.l.d.style.left=o.x.toFixed(1)+'px';o.l.d.style.top=o.y.toFixed(1)+'px'});
+  (kitchenInit.arcs||[]).forEach(a=>{v.copy(a.mid).project(C);a.chip.style.left=((v.x+1)/2*W+OX).toFixed(1)+'px';a.chip.style.top=((1-v.y)/2*H+OY).toFixed(1)+'px'});
+  const c=kitchenInit.core;if(c){v.copy(c.hub).setY(c.hub.y+1.4).project(C);c.coreChip.style.left=((v.x+1)/2*W+OX).toFixed(1)+'px';c.coreChip.style.top=((1-v.y)/2*H+OY).toFixed(1)+'px'}};
  const layout=()=>{W=Math.max(1,cv.clientWidth||cv.getBoundingClientRect().width);H=Math.max(1,cv.clientHeight||cv.getBoundingClientRect().height);R.setSize(W,H,false);const bg=cv.parentNode||{};OX=bg.offsetLeft||0;OY=bg.offsetTop||0;const ixb=sec.querySelector('.ixb'),VW=(ixb&&ixb.clientWidth)||W,VH=(ixb&&ixb.clientHeight)||H;
   C.position.set(30,26,30);C.up.set(0,1,0);C.lookAt(0,0,0);C.updateMatrixWorld();
-  const inv=C.matrixWorldInverse,pts=[];for(const x of[-10.5,12.8])for(const y of[-.6,3.4])for(const z of[-7,8])pts.push(new T.Vector3(x,y,z).applyMatrix4(inv));
+  const inv=C.matrixWorldInverse,pts=[];for(const x of[-9.8,12.6])for(const y of[-.6,3.4])for(const z of[-7,7])pts.push(new T.Vector3(x,y,z).applyMatrix4(inv));
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(p=>{x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)});
   const hd=sec.querySelector('.ixhd'),hb=hd?(hd.offsetTop+hd.offsetHeight||hd.getBoundingClientRect().bottom):VH*.3,narrow=VW<760;
   const top=Math.min(VH*.5,hb+(narrow?30:16))-OY,bot=VH+(narrow?0:10)-OY,lft=(narrow?-VW*.1:VW*.0)-OX,rgt=(narrow?VW*1.1:VW)-OX;
-  const s=Math.min((rgt-lft)/(x1-x0),(bot-top)/(y1-y0)*1.18);const cxv=(x0+x1)/2,cyv=(y0+y1)/2,ccx=(lft+rgt)/2,ccy=(top+bot)/2;
+  const s=Math.min((rgt-lft)/(x1-x0)*1.04,(bot-top)/(y1-y0)*1.24);const cxv=(x0+x1)/2,cyv=(y0+y1)/2,ccx=(lft+rgt)/2,ccy=(top+bot)/2;
   C.left=cxv-ccx/s;C.right=C.left+W/s;C.top=cyv+ccy/s;C.bottom=C.top-H/s;C.updateProjectionMatrix();C.updateMatrixWorld();place();sec.classList.toggle('k3nar',narrow)};
  const along=(pts,u)=>{const n=pts.length-1,sg_=Math.min(n-1,Math.floor(u*n)),f=u*n-sg_,a=pts[sg_],b=pts[sg_+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,Math.atan2(b[0]-a[0],b[2]-a[2])]};
  const t0=performance.now();let last=0,kdT=0;const reduce_=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1464,11 +1507,12 @@ function kitchenInit(cv,sec,o){const T=THREE;
     else if(u.role==='waiter'){A[0].rotation.x=Math.sin(s*8+ph)*.5}});
    lanterns.forEach(([l,p])=>{l.intensity=1.05+Math.sin(s*9+p)*.06+Math.sin(s*23+p)*.04});
    passD.forEach((d,i)=>{const q=((s/6+i/3)%1);d.visible=q<.85});
-   (kitchenInit.arcs||[]).forEach(a=>{const per=2.6;a.dots.forEach((d,j)=>{const u=((S0+a.ph)/per+j*.12)%1;d.position.copy(a.cur.getPoint(u));d.scale.setScalar(j?.6-j*.15:1)});const q=((S0+a.ph)/per)%1,k=q>.9?(q-.9)*10:0;a.ring.scale.setScalar(.6+k*2.4);a.ring.material.opacity=k?(1-k)*.9:0;a.line.material.opacity=.35+Math.sin(S0*3+a.ph)*.15});
+   (kitchenInit.arcs||[]).forEach(a=>{const per=3.2;a.dots.forEach((d,j)=>{const u=((S0+a.ph)/per+j*.1)%1;d.position.copy(a.cur.getPoint(u));d.scale.setScalar(j?.62-j*.16:1)});const q=((S0+a.ph)/per)%1,k=q>.9?(q-.9)*10:0;a.ring.scale.setScalar(.6+k*2.4);a.ring.material.opacity=k?(1-k)*.9:0;a.line.material.opacity=.32+Math.sin(S0*3+a.ph)*.12;a.chip.classList&&a.chip.classList.toggle('on',q>.35&&q<.75)});
+   {const c=kitchenInit.core;if(c){c.crys.rotation.y=S0*1.2;c.crys.position.y=4.55+Math.sin(S0*1.6)*.12;c.rings[0].rotation.z=S0*.8;c.rings[1].rotation.z=-S0*.6;c.cl.intensity=2.2+Math.sin(S0*4)*.4;c.mono.material.emissiveIntensity=1+Math.sin(S0*2.3)*.35}}
    const E=kitchenInit.env;if(E){const a=E.wp.array,b=E.w0;for(let i=0;i<a.length;i+=3){a[i+1]=b[i+1]+Math.sin(b[i]*.45+S0*1.2)*.06+Math.cos(b[i+2]*.6+S0*.9)*.05}E.wp.needsUpdate=true;
     if(kitchenInit.waterN){kitchenInit.waterN.offset.set(S0*.012,S0*.02)}if(kitchenInit.foam){const f=kitchenInit.foam;f.material.map.offset.x=S0*.01;f.position.z=8.75+Math.sin(S0*.8)*.12;f.material.opacity=.6+Math.sin(S0*.8)*.25}
-    E.ship.position.y=-.5+Math.sin(s*.9)*.05;E.ship.rotation.x=Math.sin(s*.7)*.025;E.ship.rotation.z=Math.sin(s*.5)*.015;
-    const sp2=E.sail.geometry.attributes.position;if(!E.s0)E.s0=Float32Array.from(sp2.array);for(let i=0;i<sp2.count;i++){const x0=E.s0[i*3],y0=E.s0[i*3+1];sp2.array[i*3+2]=Math.sin(x0*1.4+s*2)*.06*(1-(y0+1)/2)+(1-Math.abs(x0)/1.3)*.18}sp2.needsUpdate=true;
+    E.ship.position.y=-1.05+Math.sin(S0*.9)*.05;(kitchenInit.oars||[]).forEach(([o,sd,i])=>{o.rotation.z=Math.sin(s*1.6+i*.3)*.18});E.ship.rotation.x=Math.sin(s*.7)*.025;E.ship.rotation.z=Math.sin(s*.5)*.015;
+    const sp2=E.sail.geometry.attributes.position;if(!E.s0)E.s0=Float32Array.from(sp2.array);for(let i=0;i<sp2.count;i++){const x0=E.s0[i*3],y0=E.s0[i*3+1];sp2.array[i*3+2]=E.s0[i*3+2]*(1+Math.sin(S0*1.3)*.12)+Math.sin(x0*1.8+S0*2.2)*.03*(1-(y0+1.1)/2.2)}sp2.needsUpdate=true;
     const q=(s/8)%1,from=[-.4+(-2),-.2,9.9],to=[-4.2,-.26,7.4];const u=q<.5?q*2:2-q*2;E.porter.position.set(from[0]+(to[0]-from[0])*u+0,-.26,from[2]+(to[2]-from[2])*u);E.porter.rotation.y=q<.5?Math.PI:0;E.porterBox.position.set(E.porter.position.x,.75,E.porter.position.z+(q<.5?-.25:.25));E.porterBox.visible=q<.5;
     E.pitF.forEach((f,i)=>{f.scale.set(1,.85+Math.sin(s*17+i*2)*.18,1);f.rotation.y=s*2+i});E.pitL.intensity=2+Math.sin(s*13)*.4+Math.sin(s*29)*.25;
     for(let i=0;i<E.emb.length;i++){const d=E.emb[i];d.t+=dt*.4;if(d.t>1){d.t=0;d.o=Math.random()*6}E.embP[i*3]=E.PX+Math.sin(d.o+d.t*6)*.3*d.t;E.embP[i*3+1]=-.2+d.t*2.4;E.embP[i*3+2]=E.PZ0+Math.cos(d.o+d.t*5)*.3*d.t}E.embG.attributes.position.needsUpdate=true;
