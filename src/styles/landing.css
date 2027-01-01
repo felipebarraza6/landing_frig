@@ -2767,7 +2767,7 @@ svg.fsv.off{opacity:1;transform:none}
 #s-stats.k3on .ixpass{visibility:hidden;position:absolute;pointer-events:none}
 #s-stats.k3on .ixb{justify-content:flex-start;padding-top:96px}
 .k3labs{position:absolute;inset:0;z-index:2;pointer-events:none}
-.k3lab{position:absolute;transform:translate(-50%,calc(-100% - 10px));opacity:0}
+.k3lab{position:absolute;width:max-content;transform:translate(-50%,calc(-100% - 10px));opacity:0}
 #s-stats.live .k3lab{animation:k3in .7s cubic-bezier(.2,.8,.2,1) calc(.6s + var(--k) * .12s) both}
 .k3lab>div{position:relative;display:grid;justify-items:start;gap:1px;padding:8px 12px 9px;background:#fbf8f1;border:1.5px solid #24180f;border-radius:10px;box-shadow:3px 3px 0 #24180f;white-space:nowrap}
 .k3lab>div::after{content:'';position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#fbf8f1;border-right:1.5px solid #24180f;border-bottom:1.5px solid #24180f;transform:translateX(-50%) rotate(45deg)}
@@ -2777,6 +2777,9 @@ svg.fsv.off{opacity:1;transform:none}
 @keyframes k3in{from{opacity:0;transform:translate(-50%,calc(-100% + 6px))}to{opacity:1;transform:translate(-50%,calc(-100% - 10px))}}
 #s-stats.k3nar .k3lab>div{padding:5px 8px 6px;border-radius:8px;box-shadow:2px 2px 0 #24180f}#s-stats.k3nar .k3lab b{font-size:16px}#s-stats.k3nar .k3lab span{display:none}
 @media (prefers-reduced-motion:reduce){.k3lab{opacity:1;animation:none!important}}
+
+/* v4.93 el entorno llena la pantalla: el título queda sobre una franja de papel */
+#s-stats.k3on .ixb::before{display:block;content:'';position:absolute;left:0;right:0;top:0;height:46%;z-index:1;pointer-events:none;background:linear-gradient(#efe6d6 0%,rgba(239,230,214,.92) 45%,rgba(239,230,214,0) 100%)}
 
 /* Astro: respaldo de cifras si el 3D no carga */
 #s-stats .ixfall{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
