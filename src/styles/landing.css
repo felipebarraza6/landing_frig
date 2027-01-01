@@ -2742,33 +2742,33 @@ svg.fsv.off{opacity:1;transform:none}
 #s-stats .k3bg canvas{width:100%;height:100%;display:block}
 #s-stats.k3on .k3bg{opacity:1}
 #s-stats .ixb>*:not(.k3bg){position:relative;z-index:1}
-#s-stats.k3on .ixb::before{content:'';position:absolute;left:0;right:0;top:0;height:42%;z-index:1;pointer-events:none;background:linear-gradient(rgba(12,10,9,.78),rgba(12,10,9,.35) 70%,transparent)}
-#s-stats.k3on .ixpass .ixtk,#s-stats.k3on .ixlamps,#s-stats.k3on .ixrail,#s-stats.k3on .ixtick{visibility:hidden}
-#s-stats.k3on .ixst{background:rgba(16,13,11,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#s-stats:not(.k3fail) .ixb::before{content:'';position:absolute;left:0;right:0;top:0;height:42%;z-index:1;pointer-events:none;background:linear-gradient(rgba(12,10,9,.78),rgba(12,10,9,.35) 70%,transparent)}
+#s-stats:not(.k3fail) .ixpass .ixtk,#s-stats:not(.k3fail) .ixlamps,#s-stats:not(.k3fail) .ixrail,#s-stats:not(.k3fail) .ixtick{visibility:hidden}
+#s-stats:not(.k3fail) .ixst{background:rgba(16,13,11,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
 /* v4.90 seis comandas, más chicas; los módulos pasan a la pantalla de la pared */
 .ixtks{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);width:min(1040px,100%);margin:0 auto}
 .ixtk:nth-child(5){margin-top:10px}.ixtk:nth-child(6){margin-top:2px}
 .ixpaper{padding:14px 12px 16px}.ixnum{font-size:clamp(26px,2.4vw,40px)}.ixtk h3{font-size:11.5px}.ixmean{font-size:11px;min-height:4.6em}.ixtag{font-size:10px}
-#s-stats.k3on .ixst{visibility:hidden}
-#s-stats.k3on .ixb{justify-content:flex-start;padding-top:110px}
+#s-stats:not(.k3fail) .ixst{visibility:hidden}
+#s-stats:not(.k3fail) .ixb{justify-content:flex-start;padding-top:110px}
 @media(max-width:900px){.ixtks{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}.ixmean{display:none}.ixtk h3{font-size:10.5px}}
 
 /* v4.91 realismo: viñeta y grano de cámara sobre la cocina */
 #s-stats .k3bg::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(8,6,5,.55) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");mix-blend-mode:normal}
 
 /* v4.92 restaurante isométrico: fondo claro como el inicio, cifras como etiquetas sobre cada zona */
-#s-stats.k3on{background:radial-gradient(110% 80% at 50% 60%,#f6efe2 0%,#ebe0cc 60%,#dfd1b8 100%)}
-#s-stats.k3on::before{display:none}
-#s-stats.k3on .ixb::before{display:none}
-#s-stats.k3on .k3bg::after{display:none}
-#s-stats.k3on .ixey,#s-stats.k3on .ixey span{color:#1b1e19}#s-stats.k3on .ixey i{background:rgba(27,30,25,.2)}
-#s-stats.k3on .ixh{color:#16181a}#s-stats.k3on .ixsub{color:#4a4d48}
-#s-stats.k3on .ixpass{visibility:hidden;position:absolute;pointer-events:none}
-#s-stats.k3on .ixb{justify-content:flex-start;padding-top:96px}
+#s-stats:not(.k3fail){background:radial-gradient(110% 80% at 50% 60%,#f6efe2 0%,#ebe0cc 60%,#dfd1b8 100%)}
+#s-stats:not(.k3fail)::before{display:none}
+#s-stats:not(.k3fail) .ixb::before{display:none}
+#s-stats:not(.k3fail) .k3bg::after{display:none}
+#s-stats:not(.k3fail) .ixey,#s-stats:not(.k3fail) .ixey span{color:#1b1e19}#s-stats:not(.k3fail) .ixey i{background:rgba(27,30,25,.2)}
+#s-stats:not(.k3fail) .ixh{color:#16181a}#s-stats:not(.k3fail) .ixsub{color:#4a4d48}
+#s-stats:not(.k3fail) .ixpass{visibility:hidden;position:absolute;pointer-events:none}
+#s-stats:not(.k3fail) .ixb{justify-content:flex-start;padding-top:96px}
 .k3labs{position:absolute;inset:0;z-index:2;pointer-events:none}
 .k3lab{position:absolute;width:max-content;transform:translate(-50%,calc(-100% - 10px));opacity:0}
-#s-stats.live .k3lab{animation:k3in .7s cubic-bezier(.2,.8,.2,1) calc(.6s + var(--k) * .12s) both}
+#s-stats.live.k3on .k3lab{animation:k3in .7s cubic-bezier(.2,.8,.2,1) calc(2.5s + var(--k) * .15s) both}
 .k3lab>div{position:relative;display:grid;justify-items:start;gap:1px;padding:8px 12px 9px;background:#fbf8f1;border:1.5px solid #24180f;border-radius:10px;box-shadow:3px 3px 0 #24180f;white-space:nowrap}
 .k3lab>div::after{content:'';position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#fbf8f1;border-right:1.5px solid #24180f;border-bottom:1.5px solid #24180f;transform:translateX(-50%) rotate(45deg)}
 .k3lab i{font:700 9.5px 'IBM Plex Mono',monospace;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#e0703f}
@@ -2779,14 +2779,21 @@ svg.fsv.off{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.k3lab{opacity:1;animation:none!important}}
 
 /* v4.93 el entorno llena la pantalla: el título queda sobre una franja de papel */
-#s-stats.k3on .ixb::before{display:none}
-#s-stats.k3on .ixhd{padding:14px 30px 16px;border-radius:18px;background:rgba(246,239,226,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 30px -12px rgba(60,40,20,.35)}
+#s-stats:not(.k3fail) .ixb::before{display:none}
+#s-stats:not(.k3fail) .ixhd{padding:14px 30px 16px;border-radius:18px;background:rgba(246,239,226,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 30px -12px rgba(60,40,20,.35)}
 #s-stats .ixb>.k3labs{position:absolute;inset:0;z-index:2}
 
 /* v4.95 la escena se sale de los bordes de la sección, para llenar la pantalla aunque la sección esté escalada */
-#s-stats.k3on{overflow:visible}
-#s-stats.k3on .ixb{overflow:visible}
+#s-stats:not(.k3fail){overflow:visible}
+#s-stats:not(.k3fail) .ixb{overflow:visible}
 #s-stats .k3bg{inset:-14vh -14vw}
+
+/* v4.97 mientras carga el 3D: fondo de papel y un indicador sobrio; el respaldo en HTML solo aparece si el 3D falla */
+#s-stats:not(.k3fail) .ixst{visibility:hidden}
+#s-stats .k3load{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);z-index:1;display:flex;align-items:center;gap:10px;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#6a5a48;transition:opacity .5s ease}
+#s-stats .k3load i{width:9px;height:9px;border-radius:50%;background:#e0703f;animation:k3dot 1s ease-in-out infinite}#s-stats .k3load i:nth-child(2){animation-delay:.15s}#s-stats .k3load i:nth-child(3){animation-delay:.3s}
+@keyframes k3dot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+#s-stats.k3on .k3load,#s-stats.k3fail .k3load{opacity:0;pointer-events:none}
 
 /* Astro: respaldo de cifras si el 3D no carga */
 #s-stats .ixfall{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
