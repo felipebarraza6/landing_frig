@@ -2758,12 +2758,12 @@ svg.fsv.off{opacity:1;transform:none}
 #s-stats .k3bg::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(8,6,5,.55) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");mix-blend-mode:normal}
 
 /* v4.92 restaurante isométrico: fondo claro como el inicio, cifras como etiquetas sobre cada zona */
-#s-stats:not(.k3fail){background:radial-gradient(110% 80% at 50% 60%,#f6efe2 0%,#ebe0cc 60%,#dfd1b8 100%)}
-#s-stats:not(.k3fail)::before{display:none}
+#s-stats,#s-stats.k3fail{background:radial-gradient(110% 80% at 50% 60%,#f6efe2 0%,#ebe0cc 60%,#dfd1b8 100%)}
+#s-stats::before{display:none}
 #s-stats:not(.k3fail) .ixb::before{display:none}
 #s-stats:not(.k3fail) .k3bg::after{display:none}
-#s-stats:not(.k3fail) .ixey,#s-stats:not(.k3fail) .ixey span{color:#1b1e19}#s-stats:not(.k3fail) .ixey i{background:rgba(27,30,25,.2)}
-#s-stats:not(.k3fail) .ixh{color:#16181a}#s-stats:not(.k3fail) .ixsub{color:#4a4d48}
+#s-stats .ixey,#s-stats .ixey span{color:#1b1e19}#s-stats .ixey i{background:rgba(27,30,25,.2)}
+#s-stats .ixh{color:#16181a}#s-stats .ixsub{color:#4a4d48}
 #s-stats:not(.k3fail) .ixpass{visibility:hidden;position:absolute;pointer-events:none}
 #s-stats:not(.k3fail) .ixb{justify-content:flex-start;padding-top:96px}
 .k3labs{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -2794,6 +2794,12 @@ svg.fsv.off{opacity:1;transform:none}
 #s-stats .k3load i{width:9px;height:9px;border-radius:50%;background:#e0703f;animation:k3dot 1s ease-in-out infinite}#s-stats .k3load i:nth-child(2){animation-delay:.15s}#s-stats .k3load i:nth-child(3){animation-delay:.3s}
 @keyframes k3dot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
 #s-stats.k3on .k3load,#s-stats.k3fail .k3load{opacity:0;pointer-events:none}
+
+/* respaldo sin WebGL: mismas comandas de papel, en fondo claro, sin lámparas ni riel */
+#s-stats.k3fail .ixlamps,#s-stats.k3fail .ixrail,#s-stats.k3fail .ixtick,#s-stats.k3fail .k3load{display:none}
+#s-stats.k3fail .ixpass{padding-top:20px}
+#s-stats.k3fail .ixtk{filter:drop-shadow(0 10px 14px rgba(60,40,20,.25))}
+#s-stats.k3fail .ixst{background:rgba(255,252,246,.7);border-color:rgba(36,24,15,.12)}#s-stats.k3fail .ixst li{color:#1b1e19}#s-stats.k3fail .ixst b{color:#16181a}#s-stats.k3fail .ixsth{color:#6a5a48}#s-stats.k3fail .ixdots i{background:rgba(36,24,15,.12)}
 
 /* Astro: respaldo de cifras si el 3D no carga */
 #s-stats .ixfall{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
