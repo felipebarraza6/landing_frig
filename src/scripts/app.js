@@ -1221,7 +1221,7 @@ function kitchenStart(o){const sec=document.getElementById(o.sec),cv=document.ge
 /* v4.92 Indicadores: el restaurante como infografía isométrica de estilo vikingo. Bodega, cocina, salón con caja y terraza en plataformas unidas por escaleras; cada cifra real flota sobre la zona donde ocurre */
 function kitchenInit(cv,sec,o){const T=THREE;
  const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
- R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.0;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0x000000,0);
+ R.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));let DPR=Math.min(window.devicePixelRatio||1,1.25),ftA=16,ftN=0;R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.0;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0x000000,0);
  const S=new T.Scene();let P=S;const C=new T.OrthographicCamera(-10,10,6,-6,.1,200);
  let ENV=null;try{const pm=new T.PMREMGenerator(R),es=new T.Scene();es.add(new T.Mesh(new T.BoxGeometry(40,20,40),new T.MeshBasicMaterial({color:'#3a2c20',side:T.BackSide})));[[0,9,0,'#fff0d6',14],[12,5,8,'#ffd9a0',8],[-12,5,8,'#cfe0ee',7]].forEach(([x,y,z,c,w])=>{const p=new T.Mesh(new T.PlaneGeometry(w,w*.5),new T.MeshBasicMaterial({color:c,side:T.DoubleSide}));p.position.set(x,y,z);p.lookAt(0,0,0);es.add(p)});ENV=pm.fromScene(es,.04).texture;pm.dispose()}catch(e){ENV=null}
  const cvt=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');if(draw)draw(x,w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return{c,x,t}};
@@ -1280,10 +1280,10 @@ function kitchenInit(cv,sec,o){const T=THREE;
   if(op.tray){const tr=new T.Group();const t=new T.Mesh(new T.CylinderGeometry(.2,.2,.02,18),steel);tr.add(t);const d=new T.Mesh(new T.CylinderGeometry(.1,.08,.03,14),plateM);d.position.y=.025;tr.add(d);const f=new T.Mesh(new T.SphereGeometry(.05,8,6),M('#c75b39',{roughness:.7}));f.position.y=.06;tr.add(f);tr.position.set(0,-.44,.05);arms[1].add(tr);arms[1].rotation.x=-1.3}
   if(op.mug){const m=new T.Mesh(new T.CylinderGeometry(.05,.045,.11,10),woodD);m.position.set(0,-.45,.04);arms[1].add(m);const fo=new T.Mesh(new T.SphereGeometry(.045,8,6),white);fo.scale.y=.5;fo.position.set(0,-.39,.04);arms[1].add(fo)}
   const olM=kitchenInit.olM||(kitchenInit.olM=new T.MeshBasicMaterial({color:'#2a1c12',side:T.BackSide}));const ol=m=>{const c=new T.Mesh(m.geometry,olM);c.position.copy(m.position);c.rotation.copy(m.rotation);c.scale.copy(m.scale).multiplyScalar(1.14);m.parent.add(c)};
-  [body,hm,skirt].forEach(ol);arms.forEach(a=>ol(a.children[0]));legs.forEach(ol);
+  [body,hm].forEach(ol);
   const blob=new T.Mesh(kitchenInit.blobG||(kitchenInit.blobG=new T.CircleGeometry(.3,18)),kitchenInit.blobM||(kitchenInit.blobM=new T.MeshBasicMaterial({color:'#000',transparent:true,opacity:.22,depthWrite:false})));blob.rotation.x=-Math.PI/2;blob.position.y=.012;g.add(blob);
   g.traverse(m=>{if(m.isMesh&&m.material!==olM&&m!==blob&&m.material!==blush)m.castShadow=true});g.scale.setScalar(1.55);P.add(g);g.userData={arms,head,role:op.role||'',ph:k*1.37,tk,legs,eyes,ey:eyes.map(e=>e.scale.y)};people.push(g);return g};
- const lantern=(x,y,z,arr)=>{box(.2,.28,.2,M('#2a2420',{metalness:.4,roughness:.5}),x,y,z);const gl=new T.Mesh(new T.BoxGeometry(.15,.2,.15),new T.MeshBasicMaterial({color:'#ffc06a',toneMapped:false}));gl.position.set(x,y,z);P.add(gl);const l=new T.PointLight('#ffb35c',1.1,4,2);l.position.set(x,y-.2,z);P.add(l);arr.push([l,Math.random()*9])};
+ const lantern=(x,y,z,arr)=>{box(.2,.28,.2,M('#2a2420',{metalness:.4,roughness:.5}),x,y,z);const gl=new T.Mesh(new T.BoxGeometry(.15,.2,.15),new T.MeshBasicMaterial({color:'#ffc06a',toneMapped:false}));gl.position.set(x,y,z);P.add(gl);const l=new T.PointLight('#ffb35c',1.1,4,2);l.visible=false;l.position.set(x,y-.2,z);P.add(l);arr.push([l,Math.random()*9])};
  const lanterns=[],jc=['#c9462c','#e6b23a','#6e8f3a','#8a2f1f','#d98b3a','#2f5a2e'];
  /* ===== COCINA (atrás, elevada) ===== */
  const KZ=zone(2.2,1.3,-4.4);
@@ -1294,13 +1294,13 @@ function kitchenInit(cv,sec,o){const T=THREE;
  const flames=[],fL=[],pans=[];
  [-2.6,-1.2,.2].forEach((x,i)=>{const a=new T.Mesh(new T.ConeGeometry(.16,.2,12,1,true),fireB);a.position.set(x,1.02,-1.6);P.add(a);const b=new T.Mesh(new T.ConeGeometry(.12,.3,10,1,true),fireM);b.position.set(x,1.06,-1.6);P.add(b);flames.push([a,b,i*2.1]);
   const pn=new T.Group();const bd=new T.Mesh(new T.CylinderGeometry(.3,.25,.12,24,1,true),steelD);bd.castShadow=true;const fd=new T.Mesh(new T.CircleGeometry(.27,22),M(['#c0612b','#e2b04a','#8f3b1f'][i],{roughness:.8}));fd.rotation.x=-Math.PI/2;fd.position.y=.02;const bt=new T.Mesh(new T.CircleGeometry(.25,22),black);bt.rotation.x=-Math.PI/2;bt.position.y=-.06;const hd=new T.Mesh(new T.BoxGeometry(.45,.035,.05),black);hd.position.set(.45,.01,0);pn.add(bd,fd,bt,hd);pn.position.set(x,1.17,-1.6);pn.rotation.y=-.5+i*.6;P.add(pn);pans.push([pn,i*1.7]);
-  const l=new T.PointLight('#ff8b3d',1,2.2,2);l.position.set(x,1.35,-1.3);P.add(l);fL.push(l)});
+  const l=new T.PointLight('#ff8b3d',1,2.2,2);l.visible=false;l.position.set(x,1.35,-1.3);P.add(l);fL.push(l)});
  const kd=cvt(512,300);const kds=new T.Mesh(new T.PlaneGeometry(1.4,.82),new T.MeshBasicMaterial({map:kd.t,toneMapped:false}));kds.position.set(2.2,1.55,-1.97);P.add(kds);box(1.5,.92,.04,black,2.2,1.55,-2);
  box(2.2,.05,.26,woodL,1.6,2.35,-1.92);for(let i=0;i<6;i++){const x=.65+i*.36;if(i%3===2)cy(.045,.055,.32,M('#2f5a2e',{roughness:.15}),x,2.54,-1.92);else{cy(.08,.08,.16,M(jc[i%6],{roughness:.6}),x,2.46,-1.92);cy(.085,.085,.03,steel,x,2.555,-1.92)}}
  box(.9,2,.75,steel,3.45,1,-1.55);box(.04,.8,.05,black,3.02,1.25,-1.16);
  box(5,.9,.6,steelD,-.6,.45,1.4);box(5.1,.05,.65,steel,-.6,.92,1.4);
  const passD=[0,1,2].map(i=>dish(-2.2+i*1.5,.97,1.4,[['#a8432a','#e8c25a','#6a8c3b'],['#d9a441','#7a3c22','#f2ede0'],['#c75b39','#4f7a33','#f0d48a']][i]));
- for(let i=0;i<3;i++){const x=-2.2+i*1.5;cy(.008,.008,.8,black,x,2.1,1.4);cy(.1,.2,.16,M('#2e2a27',{metalness:.5,roughness:.4}),x,1.62,1.4);const bl=new T.Mesh(new T.CircleGeometry(.17,20),new T.MeshBasicMaterial({color:'#ffcf8a',toneMapped:false}));bl.rotation.x=Math.PI/2;bl.position.set(x,1.53,1.4);P.add(bl);const l=new T.PointLight('#ffb36b',1.3,2,2);l.position.set(x,1.4,1.4);P.add(l)}
+ for(let i=0;i<3;i++){const x=-2.2+i*1.5;cy(.008,.008,.8,black,x,2.1,1.4);cy(.1,.2,.16,M('#2e2a27',{metalness:.5,roughness:.4}),x,1.62,1.4);const bl=new T.Mesh(new T.CircleGeometry(.17,20),new T.MeshBasicMaterial({color:'#ffcf8a',toneMapped:false}));bl.rotation.x=Math.PI/2;bl.position.set(x,1.53,1.4);P.add(bl);const l=new T.PointLight('#ffb36b',1.3,2,2);l.visible=false;l.position.set(x,1.4,1.4);P.add(l)}
  const cooks=[person('#f2efe8','#e9e5dc',1,{role:'cook'}),person('#f2efe8','#e9e5dc',1,{role:'cook'}),person('#f2efe8','#3a3430',1,{role:'cook',beard:1})];cooks[0].position.set(-2.2,0,-.7);cooks[1].position.set(-.4,0,-.7);cooks[2].position.set(1.6,0,.6);cooks[0].rotation.y=cooks[1].rotation.y=Math.PI;cooks[2].rotation.y=Math.PI/2;
  const st=cvt(64,64,(x,w,h)=>{const g=x.createRadialGradient(32,32,2,32,32,30);g.addColorStop(0,'rgba(255,255,255,.65)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
  const steam=[];for(let i=0;i<15;i++){const s_=new T.Sprite(new T.SpriteMaterial({map:st.t,transparent:true,depthWrite:false,opacity:0}));s_.userData={x:[-2.6,-1.2,.2][i%3],t:Math.random()};P.add(s_);steam.push(s_)}
@@ -1523,7 +1523,7 @@ function kitchenInit(cv,sec,o){const T=THREE;
  kitchenInit.env={water,wp,w0,ship,sail,porter,porterBox,pitF,pitL,emb,embP,embG,PX,PZ0,banners};
  /* ===== luces ===== */
  S.add(new T.HemisphereLight('#ffe8c8','#2e3a22',.3));{const fill=new T.DirectionalLight('#9fb8d8',.35);fill.position.set(14,8,-10);S.add(fill)}
- const sun=new T.DirectionalLight('#ffe9c9',2.45);sun.position.set(-10,18,12);sun.target.position.set(-1,0,1);S.add(sun.target);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-20;sc.right=20;sc.top=17;sc.bottom=-15;sc.near=1;sc.far=70;sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;S.add(sun);
+ const sun=new T.DirectionalLight('#ffe9c9',2.45);sun.position.set(-10,18,12);sun.target.position.set(-1,0,1);S.add(sun.target);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);const sc=sun.shadow.camera;sc.left=-20;sc.right=20;sc.top=17;sc.bottom=-15;sc.near=1;sc.far=70;sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;S.add(sun);
  /* pantallas */
  const ord=o.orders;let kdi=0;const t0k=performance.now();
  const drawKds=()=>{const x=kd.x,w=512,h=300,now=performance.now();x.fillStyle='#0d1714';x.fillRect(0,0,w,h);x.fillStyle='#e0703f';x.font='700 24px "Space Grotesk",sans-serif';x.textAlign='left';x.fillText('COCINA',18,36);for(let i=0;i<4;i++){const e=ord[(kdi+i)%ord.length],y=54+i*60,s_=Math.floor((now-t0k)/1000+i*47+kdi*13)%600;x.fillStyle=i===0?'#1d3a2f':'#13241f';x.fillRect(12,y,w-24,50);x.textAlign='left';x.fillStyle='#f3efe6';x.font='600 19px "IBM Plex Mono",monospace';x.fillText(e[0],24,y+22);x.fillStyle='#b9cfc4';x.font='400 16px "IBM Plex Mono",monospace';x.fillText(e[1],24,y+42);x.textAlign='right';x.fillStyle=s_>420?'#ff9b62':'#7fe0a6';x.font='700 21px "IBM Plex Mono",monospace';x.fillText(String(Math.floor(s_/60)).padStart(2,'0')+':'+String(s_%60).padStart(2,'0'),w-24,y+32)}kd.t.needsUpdate=true};drawKds();
@@ -1554,7 +1554,9 @@ function kitchenInit(cv,sec,o){const T=THREE;
   C.left=cxv-ccx/s;C.right=C.left+W/s;C.top=cyv+ccy/s;C.bottom=C.top-H/s;C.updateProjectionMatrix();C.updateMatrixWorld();place();sec.classList.toggle('k3nar',narrow)};
  const along=(pts,u)=>{const n=pts.length-1,sg_=Math.min(n-1,Math.floor(u*n)),f=u*n-sg_,a=pts[sg_],b=pts[sg_+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,Math.atan2(b[0]-a[0],b[2]-a[2])]};
  const t0=performance.now();let last=0,kdT=0;const reduce_=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- let built=false,tv=0;const frame=t=>{requestAnimationFrame(frame);if(!sec.classList.contains('live')||document.hidden)return;if(!tv)tv=t;let s=(t-tv)/1000;const dt=Math.min(.05,(t-last)/1000||.016);last=t;if(!built&&kitchenInit.build)built=kitchenInit.build(s);
+ let built=false,tv=0,onScr=true,fi=0;try{new IntersectionObserver(es=>{onScr=es[0].isIntersecting},{rootMargin:'120px'}).observe(sec)}catch(e){}R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
+ const frame=t=>{requestAnimationFrame(frame);if(!sec.classList.contains('live')||document.hidden||!onScr){last=0;return}
+  if(last){ftA=ftA*.95+Math.min(100,t-last)*.05;if(++ftN>90&&ftA>24&&DPR>.75){DPR=Math.max(.75,DPR-.2);R.setPixelRatio(DPR);layout();ftN=0}}fi++;if(fi%2===0)R.shadowMap.needsUpdate=true;if(!tv)tv=t;let s=(t-tv)/1000;const dt=Math.min(.05,(t-last)/1000||.016);last=t;if(!built&&kitchenInit.build)built=kitchenInit.build(s);
   const cp=Math.min(1,Math.max(0,(s-2.6)/1.6)),e=1-Math.pow(1-cp,3);
   if(cp<1||!frame.done){labs.forEach(l=>{const n=l.c.n*e;l.b.textContent=l.c.d?n.toFixed(1).replace('.',','):fmt(n)});drawMods(e);if(cp>=1)frame.done=true}
   if(!reduce_){flames.forEach(([a,b,p],i)=>{const f=.85+Math.sin(s*23+p)*.09+Math.sin(s*37+p*2)*.06;a.scale.set(1,f,1);b.scale.set(1,f*1.1,1);fL[i].intensity=1+Math.sin(s*19+p)*.3});
