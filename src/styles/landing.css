@@ -2783,6 +2783,11 @@ svg.fsv.off{opacity:1;transform:none}
 #s-stats.k3on .ixhd{padding:14px 30px 16px;border-radius:18px;background:rgba(246,239,226,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 30px -12px rgba(60,40,20,.35)}
 #s-stats .ixb>.k3labs{position:absolute;inset:0;z-index:2}
 
+/* v4.95 la escena se sale de los bordes de la sección, para llenar la pantalla aunque la sección esté escalada */
+#s-stats.k3on{overflow:visible}
+#s-stats.k3on .ixb{overflow:visible}
+#s-stats .k3bg{inset:-14vh -14vw}
+
 /* Astro: respaldo de cifras si el 3D no carga */
 #s-stats .ixfall{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 #s-stats .ixfall>div{display:grid;padding:12px 16px;border-radius:12px;background:rgba(250,247,241,.9);border:1.5px solid #24180f;box-shadow:4px 4px 0 #24180f}

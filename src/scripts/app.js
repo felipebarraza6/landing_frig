@@ -895,7 +895,7 @@ function stats(){
  const hh=new Date();const tm=k=>{const d=new Date(hh.getTime()-k*7*60000);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
  const tk=T.map((t,k)=>`<article class="ixtk" style="--k:${k}"><span class="ixclip" aria-hidden="true"></span><div class="ixpaper"><div class="ixtkh"><span>N.º ${String(k+1).padStart(3,'0')}</span><span>${tm(k)}</span></div><p class="ixtag">${t.tag}</p><b class="ixnum" data-n="${+t.n}"${t.d?' data-d="1"':''}>0</b><h3>${t.l}</h3><p class="ixmean">${t.m}</p><div class="ixmeter" aria-hidden="true"><i style="--g:${t.g.toFixed(3)}"></i></div><div class="ixtkf" aria-hidden="true">${'·'.repeat(26)}</div></div></article>`).join('');
  const st=s.modules.map((m,k)=>{const on=m.branches,dots=Array.from({length:s.branches},(_,i)=>`<i${i<on?' class="on"':''} style="--d:${i}"></i>`).join('');return `<li style="--k:${k}"><span class="ixml">${esc(m.label)}</span><span class="ixdots" aria-hidden="true">${dots}</span><b>${on}<small>/${s.branches}</small></b></li>`}).join('');
- L.innerHTML=`<div class="k3bg" aria-hidden="true"><canvas id="k3d"></canvas></div><div class="ixhd"><p class="ixey">${RNX.rsv(7,1.7)}<span>${RNX.RUNE[7].n} · ${RNX.RUNE[7].m}</span><i></i><span class="live-dot"></span><span>En vivo</span></p><h2 class="ixh">Lo que pasa en el pase</h2><p class="ixsub">Cifras reales y anónimas de las cocinas que ya trabajan con Frig${since?', desde '+since:''}.</p></div>
+ L.innerHTML=`<div class="k3bg" aria-hidden="true"><canvas id="k3d"></canvas></div><div class="ixhd"><p class="ixey">${RNX.rsv(7,1.7)}<span>${RNX.RUNE[7].n} · ${RNX.RUNE[7].m}</span><i></i><span class="live-dot"></span><span>En vivo</span></p><h2 class="ixh">Frig, en números reales</h2><p class="ixsub">Datos anónimos de los negocios que ya operan con Frig${since?' desde '+since:''}. Cada cifra aparece donde ocurre: en la caja, la cocina, el salón y la bodega.</p></div>
 <div class="ixpass"><div class="ixlamps" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="ixrail" aria-hidden="true"></div><div class="ixtks">${tk}</div></div>
 ${ixTicker()}<div class="ixst"><p class="ixsth"><span>Cada punto es un local</span><span>${fmt(s.branches)} locales</span></p><ul>${st}</ul></div>`;
  const old=document.getElementById('st-grid');if(old)old.remove();
@@ -1229,7 +1229,7 @@ function kitchenInit(cv,sec,o){const T=THREE;
  const box=(w,h,d,m,x,y,z,ry)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),m);b.position.set(x,y,z);if(ry)b.rotation.y=ry;return sh_(b)};
  const cy=(rt,rb,h,m,x,y,z,seg)=>{const c=new T.Mesh(new T.CylinderGeometry(rt,rb,h,seg||20),m);c.position.set(x,y,z);return sh_(c)};
  const sp=(r,m,x,y,z)=>{const c=new T.Mesh(new T.SphereGeometry(r,16,12),m);c.position.set(x,y,z);return sh_(c)};
- const zone=(x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);S.add(g);P=g;return g};
+ const ZN=[];const zone=(x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);S.add(g);P=g;ZN.push(g);return g};
  /* texturas */
  const mk=(w,h,f,rep)=>{const t=cvt(w,h,f);t.t.wrapS=t.t.wrapT=T.RepeatWrapping;if(rep)t.t.repeat.set(rep[0],rep[1]);return t.t};
  const plankF=(x,w,h)=>{for(let i=0;i<8;i++){const l=34+hs(i,1)*10;x.fillStyle=`hsl(27,40%,${l}%)`;x.fillRect(i*64,0,64,h);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(i*64,0,3,h);for(let k=0;k<40;k++){x.fillStyle=`rgba(${hs(i,k)<.5?'0,0,0':'255,220,170'},.07)`;x.fillRect(i*64+4+hs(k,i)*56,0,1+hs(i,k*3)*2,h)}for(let k=0;k<3;k++){x.fillStyle='rgba(0,0,0,.4)';x.fillRect(i*64,hs(i,k+9)*h,64,2)}}};
@@ -1414,19 +1414,19 @@ function kitchenInit(cv,sec,o){const T=THREE;
  const LB=document.createElement('div');LB.className='k3labs';sec.querySelector('.ixb').appendChild(LB);
  const labs=o.cards.map((c,k)=>{const d=document.createElement('div');d.className='k3lab';d.style.setProperty('--k',k);d.innerHTML=`<div><i>${esc(c.tag)}</i><b>0</b><span>${esc(c.l)}</span></div>`;LB.appendChild(d);return{d,b:d.querySelector('b'),c,a:anchors[c.tag]||W_([0,2,0])}});
  const v=new T.Vector3();let W=1,H=1;
- const place=()=>{labs.forEach(l=>{v.copy(l.a).project(C);l.d.style.left=((v.x+1)/2*W).toFixed(1)+'px';l.d.style.top=((1-v.y)/2*H).toFixed(1)+'px'})};
- const layout=()=>{W=Math.max(1,cv.clientWidth||cv.getBoundingClientRect().width);H=Math.max(1,cv.clientHeight||cv.getBoundingClientRect().height);R.setSize(W,H,false);
+ let OX=0,OY=0;const place=()=>{labs.forEach(l=>{v.copy(l.a).project(C);l.d.style.left=((v.x+1)/2*W+OX).toFixed(1)+'px';l.d.style.top=((1-v.y)/2*H+OY).toFixed(1)+'px'})};
+ const layout=()=>{W=Math.max(1,cv.clientWidth||cv.getBoundingClientRect().width);H=Math.max(1,cv.clientHeight||cv.getBoundingClientRect().height);R.setSize(W,H,false);const bg=cv.parentNode||{};OX=bg.offsetLeft||0;OY=bg.offsetTop||0;const ixb=sec.querySelector('.ixb'),VW=(ixb&&ixb.clientWidth)||W,VH=(ixb&&ixb.clientHeight)||H;
   C.position.set(30,26,30);C.up.set(0,1,0);C.lookAt(0,0,0);C.updateMatrixWorld();
   const inv=C.matrixWorldInverse,pts=[];for(const x of[-10.5,12.8])for(const y of[-.6,3.4])for(const z of[-7,8])pts.push(new T.Vector3(x,y,z).applyMatrix4(inv));
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(p=>{x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)});
-  const hd=sec.querySelector('.ixhd'),hb=hd?(hd.offsetTop+hd.offsetHeight||hd.getBoundingClientRect().bottom):H*.3,narrow=W<760;
-  const top=Math.min(H*.5,hb+(narrow?30:16)),bot=H+(narrow?0:10),lft=narrow?-W*.1:W*.01,rgt=narrow?W*1.1:W*.99;
+  const hd=sec.querySelector('.ixhd'),hb=hd?(hd.offsetTop+hd.offsetHeight||hd.getBoundingClientRect().bottom):VH*.3,narrow=VW<760;
+  const top=Math.min(VH*.5,hb+(narrow?30:16))-OY,bot=VH+(narrow?0:10)-OY,lft=(narrow?-VW*.1:VW*.0)-OX,rgt=(narrow?VW*1.1:VW)-OX;
   const s=Math.min((rgt-lft)/(x1-x0),(bot-top)/(y1-y0)*1.18);const cxv=(x0+x1)/2,cyv=(y0+y1)/2,ccx=(lft+rgt)/2,ccy=(top+bot)/2;
   C.left=cxv-ccx/s;C.right=C.left+W/s;C.top=cyv+ccy/s;C.bottom=C.top-H/s;C.updateProjectionMatrix();C.updateMatrixWorld();place();sec.classList.toggle('k3nar',narrow)};
  const along=(pts,u)=>{const n=pts.length-1,sg_=Math.min(n-1,Math.floor(u*n)),f=u*n-sg_,a=pts[sg_],b=pts[sg_+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,Math.atan2(b[0]-a[0],b[2]-a[2])]};
  const t0=performance.now();let last=0,kdT=0;const reduce_=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- const frame=t=>{requestAnimationFrame(frame);if(!sec.classList.contains('live')||document.hidden)return;const s=(t-t0)/1000,dt=Math.min(.05,(t-last)/1000||.016);last=t;
-  const cp=Math.min(1,Math.max(0,(s-.3)/1.8)),e=1-Math.pow(1-cp,3);
+ let built=false;const frame=t=>{requestAnimationFrame(frame);if(!sec.classList.contains('live')||document.hidden)return;const s=(t-t0)/1000,dt=Math.min(.05,(t-last)/1000||.016);last=t;if(!built&&kitchenInit.build)built=kitchenInit.build(s);
+  const cp=Math.min(1,Math.max(0,(s-2.6)/1.6)),e=1-Math.pow(1-cp,3);
   if(cp<1||!frame.done){labs.forEach(l=>{const n=l.c.n*e;l.b.textContent=l.c.d?n.toFixed(1).replace('.',','):fmt(n)});drawMods(e);if(cp>=1)frame.done=true}
   if(!reduce_){flames.forEach(([a,b,p],i)=>{const f=.85+Math.sin(s*23+p)*.09+Math.sin(s*37+p*2)*.06;a.scale.set(1,f,1);b.scale.set(1,f*1.1,1);fL[i].intensity=1+Math.sin(s*19+p)*.3});
    pans.forEach(([pn,p])=>{const q=(s*.4+p)%5;pn.position.y=1.17+(q<.5?Math.sin(q/.5*Math.PI)*.06:0);pn.rotation.z=q<.5?Math.sin(q/.5*Math.PI)*.2:0});
@@ -1448,6 +1448,14 @@ function kitchenInit(cv,sec,o){const T=THREE;
     E.banners.forEach((b,i)=>{b.rotation.x=Math.sin(s*1.6+i)*.05})}}
   if(t-kdT>1000){kdT=t;if(Math.floor(s)%4===0)kdi++;drawKds()}
   R.render(S,C)};
+ /* armado por partes: el terreno y el bosque crecen, las plataformas caen en orden, después muebles, gente y cifras */
+ const BUILD=[];const zOrder=[ZN[3],ZN[2],ZN[1],ZN[0],ZN[4]].filter(Boolean);
+ zOrder.forEach((g,i)=>BUILD.push({o:g,d:.5+i*.28,k:'drop',y:g.position.y}));
+ S.children.forEach(o=>{if(o.isInstancedMesh)BUILD.push({o,d:.15,k:'grow'});else if(o.isGroup&&!ZN.includes(o)&&!people.includes(o))BUILD.push({o,d:1.9,k:'drop',y:o.position.y})});
+ people.forEach((p,i)=>BUILD.push({o:p,d:2.1+(i%12)*.06,k:'pop',s0:p.scale.x}));
+ const backE=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+ const doBuild=s=>{let all=true;BUILD.forEach(b=>{const p=Math.min(1,Math.max(0,(s-b.d)/.75));if(p<1)all=false;const o=b.o;if(b.k==='drop'){o.visible=p>0;const e=p<1?backE(p):1;o.position.y=b.y+(1-e)*4;const sc=.9+.1*Math.min(1,e);o.scale.set(sc,sc,sc)}else if(b.k==='grow'){const e=p<1?backE(p):1;o.scale.y=Math.max(.001,e);o.visible=p>0}else{const e=p<1?backE(p):1;o.scale.setScalar(Math.max(.001,b.s0*e));o.visible=p>0}});return all};
+ kitchenInit.build=reduce_?null:doBuild;
  layout();const ro=window.ResizeObserver?new ResizeObserver(()=>layout()):null;if(ro)ro.observe(cv);window.addEventListener('resize',layout);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{frame.done=false;drawKds();layout()});
  requestAnimationFrame(frame)}
