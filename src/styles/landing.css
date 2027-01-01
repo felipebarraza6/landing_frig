@@ -2779,7 +2779,9 @@ svg.fsv.off{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.k3lab{opacity:1;animation:none!important}}
 
 /* v4.93 el entorno llena la pantalla: el título queda sobre una franja de papel */
-#s-stats.k3on .ixb::before{display:block;content:'';position:absolute;left:0;right:0;top:0;height:46%;z-index:1;pointer-events:none;background:linear-gradient(#efe6d6 0%,rgba(239,230,214,.92) 45%,rgba(239,230,214,0) 100%)}
+#s-stats.k3on .ixb::before{display:none}
+#s-stats.k3on .ixhd{padding:14px 30px 16px;border-radius:18px;background:rgba(246,239,226,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 30px -12px rgba(60,40,20,.35)}
+#s-stats .ixb>.k3labs{position:absolute;inset:0;z-index:2}
 
 /* Astro: respaldo de cifras si el 3D no carga */
 #s-stats .ixfall{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
